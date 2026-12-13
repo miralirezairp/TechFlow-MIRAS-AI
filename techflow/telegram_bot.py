@@ -38,5 +38,9 @@ def publish(token, channel, article, image_url):
 def answer_callback(token, callback_id, message):
     return call(token,"answerCallbackQuery",{"callback_query_id":callback_id,"text":message})
 
-def get_updates(token, offset):
-    return call(token,"getUpdates",{"offset":offset,"timeout":0,"allowed_updates":json.dumps(["callback_query"])})
+def send_status(token, chat_id, message):
+    return call(token,"sendMessage",{"chat_id":chat_id,"text":message})
+
+def get_updates(token, offset, timeout=40):
+    return call(token,"getUpdates",{"offset":offset,"timeout":timeout,
+        "allowed_updates":json.dumps(["callback_query"])})
