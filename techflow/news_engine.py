@@ -25,9 +25,12 @@ def collect_candidates():
 
 def enrich(item):
     text = item["summary"]
+    image_url = ""
     try:
         r = requests.get(item["url"], timeout=20, headers={"User-Agent":"TechFlowAI/1.0"})
         soup = BeautifulSoup(r.text, "html.parser")
+        image_tag = soup.find("meta", property="og:image") or soup.find("meta", attrs={"name":"twitter:image"})
+        image_url = image_tag.get("content", "").strip() if image_tag else ""
         for tag in soup(["script","style","nav","footer","header","aside"]): tag.decompose()
         text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:9000]
     except requests.RequestException: image_url = ""
