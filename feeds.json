@@ -1,0 +1,10 @@
+{
+  "feeds": [
+    "https://www.theverge.com/rss/index.xml",
+    "https://feeds.arstechnica.com/arstechnica/index",
+    "https://techcrunch.com/feed/",
+    "https://blog.google/technology/ai/rss/"
+  ],
+  "max_age_hours": 36,
+  "language": "Persian"
+}
