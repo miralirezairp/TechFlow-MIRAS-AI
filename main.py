@@ -1,6 +1,5 @@
 import base64, json, os, sys
 from datetime import datetime, timezone
-from pathlib import Path
 import requests
 from google import genai
 from google.genai import types
@@ -9,8 +8,6 @@ from techflow.telegram_bot import send_preview, publish, answer_callback, get_up
 
 REPO=os.getenv("GITHUB_REPOSITORY","miralirezairp/TechFlow-MIRAS-AI")
 BRANCH=os.getenv("GITHUB_REF_NAME","main")
-IMAGE_PATH="pending_image.jpg"
-IMAGE_URL=f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMAGE_PATH}"
 
 def gh(method,path,payload=None):
     headers={"Authorization":f"Bearer {os.environ['GITHUB_TOKEN']}","Accept":"application/vnd.github+json"}
@@ -58,13 +55,11 @@ def daily():
     if not article:
         print("No suitable article found.")
         return
-    path=Path(IMAGE_PATH)
-    make_image(article["image_prompt"],str(path))
-    write_file(IMAGE_PATH,path.read_bytes(),"Save generated news image")
     state["pending"]=article
+    state["pending_image_url"]=article.get("source_image_url") or None
     state["pending_created_at"]=datetime.now(timezone.utc).isoformat()
     save_state(state)
-    send_preview(os.environ["TELEGRAM_BOT_TOKEN"],os.environ["ADMIN_USER_ID"],article,str(path))
+    send_preview(os.environ["TELEGRAM_BOT_TOKEN"],os.environ["ADMIN_USER_ID"],article,article.get("source_image_url"))
     print("Telegram preview sent.")
 
 def poll():
@@ -84,12 +79,14 @@ def poll():
         elif not pending:
             answer_callback(token,cid,"خبر در انتظار تأیید وجود ندارد.")
         elif cb.get("data")=="approve":
-            publish(token,channel,pending,IMAGE_URL)
+            publish(token,channel,pending,state.get("pending_image_url"))
             state["last_published_url"]=pending["source_url"]
             state["pending"]=None
+            state["pending_image_url"]=None
             answer_callback(token,cid,"خبر در کانال منتشر شد.")
         elif cb.get("data")=="reject":
             state["pending"]=None
+            state["pending_image_url"]=None
             answer_callback(token,cid,"خبر رد شد.")
         else: answer_callback(token,cid,"درخواست نامعتبر است.")
         state.setdefault("processed_callbacks",[]).append(cid)
