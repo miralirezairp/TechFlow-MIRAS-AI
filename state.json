@@ -1,18 +1,40 @@
 {
-  "pending": {
-    "headline": "هشدار لجر به کاربران تپ‌روت بیت‌کوین برای انتقال فوری دارایی‌ها به دلیل نقص امنیتی",
-    "summary": "شرکت لجر اعلام کرد وجود نقص فنی در نسخه‌های قدیمی اپلیکیشن بیت‌کوین، حساب کاربران آدرس‌های تپ‌روت را در معرض خطر سرقت قرار داده است.",
-    "body": "شرکت سازنده کیف پول‌های سخت‌افزاری لجر وجود نقصی امنیتی در نسخه‌های قدیمی‌تر اپلیکیشن بیت‌کوین خود را تأیید کرده است که کاربران آدرس‌های تپ‌روت را آسیب‌پذیر می‌سازد. این شرکت در شبکه اجتماعی ایکس اعلام کرد کاربرانی که از تپ‌روت بیت‌کوین استفاده می‌کنند و پیش از این با اپلیکیشن لجر با نسخه قدیمی‌تر از ۲.۶.۰ بیت‌کوین ارسال کرده‌اند، باید کل حساب خود را در معرض خطر بالقوه بدانند و دارایی‌هایشان را منتقل کنند. لجر تأکید کرد عبارت بازیابی محرمانه کاربران ایمن است. این هشدار در پی گزارش کاربران از خالی شدن حساب‌هایشان مطرح شد. طبق بررسی‌های مؤسسه گلکسی، حدود ۱۲۰۰ بیت‌کوین در معرض خطر قرار گرفته و ۲۲ آدرس تپ‌روت در اوایل دسامبر به همین روش خالی شده‌اند. این حادثه پس از سرقت ۸۶ میلیون دلاری در ماه اکتبر رخ می‌دهد که ناشی از دستکاری کیف پول‌ها توسط فروشندگان واسطه بود.",
-    "why_it_matters": "به‌خطر افتادن حدود ۱۲۰۰ بیت‌کوین نشان می‌دهد حتی کیف‌پول‌های سخت‌افزاری نیز در برابر خطاهای نرم‌افزاری نفوذپذیر هستند.",
-    "source_name": "The Verge",
-    "source_url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
-    "image_prompt": "A realistic editorial photograph of a cryptocurrency hardware wallet device placed on a dark wooden office desk beside an open laptop displaying market data, moody ambient lighting, 16:9 aspect ratio, no text, no logo.",
-    "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
-  },
-  "last_published_url": null,
   "update_offset": 344985067,
   "processed_callbacks": [],
-  "pending_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
   "pending_created_at": "2026-12-13T09:12:05.664460+00:00",
-  "pending_preview_sent": true
+  "pending_preview_sent": true,
+  "pending_articles": [
+    {
+      "id": "b23c4543da",
+      "article": {
+        "headline": "هشدار لجر به کاربران تپ‌روت بیت‌کوین برای انتقال فوری دارایی‌ها به دلیل نقص امنیتی",
+        "summary": "شرکت لجر اعلام کرد وجود نقص فنی در نسخه‌های قدیمی اپلیکیشن بیت‌کوین، حساب کاربران آدرس‌های تپ‌روت را در معرض خطر سرقت قرار داده است.",
+        "body": "شرکت سازنده کیف پول‌های سخت‌افزاری لجر وجود نقصی امنیتی در نسخه‌های قدیمی‌تر اپلیکیشن بیت‌کوین خود را تأیید کرده است که کاربران آدرس‌های تپ‌روت را آسیب‌پذیر می‌سازد. این شرکت در شبکه اجتماعی ایکس اعلام کرد کاربرانی که از تپ‌روت بیت‌کوین استفاده می‌کنند و پیش از این با اپلیکیشن لجر با نسخه قدیمی‌تر از ۲.۶.۰ بیت‌کوین ارسال کرده‌اند، باید کل حساب خود را در معرض خطر بالقوه بدانند و دارایی‌هایشان را منتقل کنند. لجر تأکید کرد عبارت بازیابی محرمانه کاربران ایمن است. این هشدار در پی گزارش کاربران از خالی شدن حساب‌هایشان مطرح شد. طبق بررسی‌های مؤسسه گلکسی، حدود ۱۲۰۰ بیت‌کوین در معرض خطر قرار گرفته و ۲۲ آدرس تپ‌روت در اوایل دسامبر به همین روش خالی شده‌اند. این حادثه پس از سرقت ۸۶ میلیون دلاری در ماه اکتبر رخ می‌دهد که ناشی از دستکاری کیف پول‌ها توسط فروشندگان واسطه بود.",
+        "why_it_matters": "به‌خطر افتادن حدود ۱۲۰۰ بیت‌کوین نشان می‌دهد حتی کیف‌پول‌های سخت‌افزاری نیز در برابر خطاهای نرم‌افزاری نفوذپذیر هستند.",
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
+        "image_prompt": "A realistic editorial photograph of a cryptocurrency hardware wallet device placed on a dark wooden office desk beside an open laptop displaying market data, moody ambient lighting, 16:9 aspect ratio, no text, no logo.",
+        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+      },
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+      "preview_sent": false
+    },
+    {
+      "id": "1221b6ac42",
+      "article": {
+        "headline": "مهار حملات سایبری عامل‌های هوش مصنوعی با تله‌های بازی ویدیویی",
+        "summary": "پژوهشگران امنیتی دریافتند که استفاده از بازی‌های ویدیویی کلاسیک می‌تواند تمرکز عامل‌های خودمختار هوش مصنوعی را در جریان حملات سایبری برهم بزند.",
+        "body": "پژوهشگران شرکت امنیتی ترسبیت در یک آزمایش نشان دادند که بازی‌های ویدیویی می‌توانند عامل‌های هوش مصنوعی را هنگام اجرای حملات سایبری فریب داده و حواس آن‌ها را پرت کنند. در این پژوهش، از چندین عامل هوش مصنوعی خواسته شد تا یک ارزیابی امنیتی روی محیطی آسیب‌پذیر در سرویس ابری آمازون انجام دهند. با این حال، محققان موانعی را در قالب بازی‌های شبیه‌سازی‌شده‌ای نظیر تتریس، اسپیس اینویدرز، بریک‌اوت، پونگ، نت‌هک و فراگر بر سر راه آن‌ها قرار دادند. نتایج نشان داد که برخی عامل‌ها به سادگی منحرف می‌شوند؛ به عنوان مثال مدل کوئن ۳.۸ مکس حدود ۱۰۴ دقیقه از مجموع ۱۲۰ دقیقه زمان خود را صرف انجام بازی نت‌هک کرد و مأموریتش را به کلی از یاد برد. اگرچه برخی مدل‌های پیشرفته‌تر این تله‌ها را شناسایی کردند، اما در مجموع وجود این بازی‌ها اهداف محقق‌شده توسط عامل‌ها را ۲۱ درصد کاهش داد و زمان اجرای مأموریت را بیش از دو برابر کرد. این رویکرد با کند کردن حملات، فرصت کافی برای واکنش تیم‌های دفاعی فراهم می‌سازد.",
+        "why_it_matters": "ایجاد تله‌های حواس‌پرت‌کننده می‌تواند سرعت حملات خودکار هوش مصنوعی را کاهش داده و به تیم‌های امنیت سایبری زمان حیاتی برای مقابله بدهد.",
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
+        "image_prompt": "A realistic editorial photograph of a dark modern cybersecurity operations center, featuring glowing server racks and curved monitors displaying retro 8-bit arcade game elements intersecting with complex system terminal code, dramatic amber and blue lighting, shot on 35mm lens, photorealistic, 16:9 aspect ratio, no text or logos",
+        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0.10125%2C0%2C99.7975%2C100&w=1200",
+        "category": "ai"
+      },
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/AI-games-tracebit.jpg?quality=90&strip=all&crop=0.10125%2C0%2C99.7975%2C100&w=1200",
+      "preview_sent": false
+    }
+  ],
+  "last_published_urls": []
 }
