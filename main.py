@@ -109,17 +109,26 @@ def poll():
                     state["pending"]=None
                     state["pending_image_url"]=None
                     state["pending_preview_sent"]=False
-                    send_status(token,admin,"✅ خبر با موفقیت در کانال منتشر شد.")
                     print("Article published successfully.")
+                    try:
+                        send_status(token,admin,"✅ خبر با موفقیت در کانال منتشر شد.")
+                    except Exception as notify_exc:
+                        print("Admin success notification failed:",repr(notify_exc))
                 except Exception as exc:
                     print("Publish failed:",repr(exc))
-                    send_status(token,admin,f"❌ انتشار ناموفق بود. خبر همچنان در انتظار تأیید است.\nخطا: {str(exc)[:700]}")
+                    try:
+                        send_status(token,admin,f"❌ انتشار ناموفق بود. خبر همچنان در انتظار تأیید است.\nخطا: {str(exc)[:700]}")
+                    except Exception as notify_exc:
+                        print("Admin error notification failed:",repr(notify_exc))
             elif cb.get("data")=="reject":
                 answer_callback(token,cid,"خبر رد شد.")
                 state["pending"]=None
                 state["pending_image_url"]=None
                 state["pending_preview_sent"]=False
-                send_status(token,admin,"خبر رد شد و از صف انتظار خارج شد.")
+                try:
+                    send_status(token,admin,"خبر رد شد و از صف انتظار خارج شد.")
+                except Exception as notify_exc:
+                    print("Admin rejection notification failed:",repr(notify_exc))
             else:
                 answer_callback(token,cid,"درخواست نامعتبر است.")
             state["update_offset"]=offset
