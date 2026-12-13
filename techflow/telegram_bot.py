@@ -8,18 +8,22 @@ def call(token, method, data=None, files=None):
     if not payload.get("ok"): raise RuntimeError(str(payload))
     return payload["result"]
 
-def send_preview(token, admin, article, image_path):
+def send_preview(token, admin, article, image_url=None):
     caption = (f"📰 {article['headline']}\n\n{article['summary']}\n\nاهمیت خبر: {article['why_it_matters']}\nمنبع: {article['source_name']}\n{article['source_url']}\n\nبرای انتشار تصمیم بگیر.")[:1020]
     keyboard = {"inline_keyboard":[[
         {"text":"✅ تأیید و انتشار","callback_data":"approve"},
         {"text":"❌ رد خبر","callback_data":"reject"}]]}
-    with open(image_path,"rb") as photo:
-        return call(token,"sendPhoto",{"chat_id":admin,"caption":caption,
-            "reply_markup":json.dumps(keyboard,ensure_ascii=False)},{"photo":photo})
+    if image_url:
+        return call(token,"sendPhoto",{"chat_id":admin,"photo":image_url,"caption":caption,
+            "reply_markup":json.dumps(keyboard,ensure_ascii=False)})
+    return call(token,"sendMessage",{"chat_id":admin,"text":caption,
+        "reply_markup":json.dumps(keyboard,ensure_ascii=False)})
 
 def publish(token, channel, article, image_url):
     caption = (f"{article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n💡 چرا مهم است؟ {article['why_it_matters']}\n\n🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n#تکنولوژی #هوش_مصنوعی")[:1020]
-    return call(token,"sendPhoto",{"chat_id":channel,"photo":image_url,"caption":caption})
+    if image_url:
+        return call(token,"sendPhoto",{"chat_id":channel,"photo":image_url,"caption":caption})
+    return call(token,"sendMessage",{"chat_id":channel,"text":caption})
 
 def answer_callback(token, callback_id, message):
     return call(token,"answerCallbackQuery",{"callback_query_id":callback_id,"text":message})
