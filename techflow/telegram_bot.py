@@ -1,0 +1,28 @@
+import json, requests
+API = "https://api.telegram.org/bot{}/{}"
+
+def call(token, method, data=None, files=None):
+    r = requests.post(API.format(token,method), data=data, files=files, timeout=60)
+    r.raise_for_status()
+    payload = r.json()
+    if not payload.get("ok"): raise RuntimeError(str(payload))
+    return payload["result"]
+
+def send_preview(token, admin, article, image_path):
+    caption = (f"📰 {article['headline']}\n\n{article['summary']}\n\nاهمیت خبر: {article['why_it_matters']}\nمنبع: {article['source_name']}\n{article['source_url']}\n\nبرای انتشار تصمیم بگیر.")[:1020]
+    keyboard = {"inline_keyboard":[[
+        {"text":"✅ تأیید و انتشار","callback_data":"approve"},
+        {"text":"❌ رد خبر","callback_data":"reject"}]]}
+    with open(image_path,"rb") as photo:
+        return call(token,"sendPhoto",{"chat_id":admin,"caption":caption,
+            "reply_markup":json.dumps(keyboard,ensure_ascii=False)},{"photo":photo})
+
+def publish(token, channel, article, image_url):
+    caption = (f"{article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n💡 چرا مهم است؟ {article['why_it_matters']}\n\n🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n#تکنولوژی #هوش_مصنوعی")[:1020]
+    return call(token,"sendPhoto",{"chat_id":channel,"photo":image_url,"caption":caption})
+
+def answer_callback(token, callback_id, message):
+    return call(token,"answerCallbackQuery",{"callback_query_id":callback_id,"text":message})
+
+def get_updates(token, offset):
+    return call(token,"getUpdates",{"offset":offset,"timeout":0,"allowed_updates":json.dumps(["callback_query"])})
