@@ -30,7 +30,7 @@ def enrich(item):
         soup = BeautifulSoup(r.text, "html.parser")
         for tag in soup(["script","style","nav","footer","header","aside"]): tag.decompose()
         text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:9000]
-    except requests.RequestException: pass
+    except requests.RequestException: image_url = ""
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
     prompt = f"""نقش دبیر تحریریه TechFlow AI را داری. فقط از اطلاعات متن منبع استفاده کن و هیچ واقعیت، عدد، نقل‌قول یا ادعایی نساز. اگر خبر کافی، معتبر یا مهم نیست، دقیقاً SKIP برگردان. در غیر این صورت فقط JSON معتبر با کلیدهای headline, summary, body, why_it_matters, source_name, source_url, image_prompt بده. تمام متن‌ها فارسی روان باشند. headline حداکثر ۹۰ کاراکتر؛ summary یک یا دو جمله؛ body بین ۱۲۰ تا ۱۸۰ کلمه؛ why_it_matters یک جمله کوتاه؛ image_prompt توصیف تصویر ادیتوریال واقع‌گرا، بدون نوشته و لوگو، افقی 16:9.
 عنوان: {item['title']}
@@ -43,7 +43,9 @@ def enrich(item):
     raw = re.sub(r"^\`\`\`(?:json)?\s*|\s*\`\`\`$", "", raw, flags=re.I)
     article = json.loads(raw)
     keys = ["headline","summary","body","why_it_matters","source_name","source_url","image_prompt"]
-    return article if all(article.get(k) for k in keys) else None
+    if not all(article.get(k) for k in keys): return None
+    article["source_image_url"] = image_url
+    return article
 
 def select_article(excluded_url=None):
     for item in collect_candidates()[:30]:
