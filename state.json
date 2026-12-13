@@ -1,6 +1,17 @@
 {
-  "pending": null,
+  "pending": {
+    "headline": "هشدار لجر به کاربران تپ‌روت بیت‌کوین برای انتقال فوری دارایی‌ها به دلیل نقص امنیتی",
+    "summary": "شرکت لجر اعلام کرد وجود نقص فنی در نسخه‌های قدیمی اپلیکیشن بیت‌کوین، حساب کاربران آدرس‌های تپ‌روت را در معرض خطر سرقت قرار داده است.",
+    "body": "شرکت سازنده کیف پول‌های سخت‌افزاری لجر وجود نقصی امنیتی در نسخه‌های قدیمی‌تر اپلیکیشن بیت‌کوین خود را تأیید کرده است که کاربران آدرس‌های تپ‌روت را آسیب‌پذیر می‌سازد. این شرکت در شبکه اجتماعی ایکس اعلام کرد کاربرانی که از تپ‌روت بیت‌کوین استفاده می‌کنند و پیش از این با اپلیکیشن لجر با نسخه قدیمی‌تر از ۲.۶.۰ بیت‌کوین ارسال کرده‌اند، باید کل حساب خود را در معرض خطر بالقوه بدانند و دارایی‌هایشان را منتقل کنند. لجر تأکید کرد عبارت بازیابی محرمانه کاربران ایمن است. این هشدار در پی گزارش کاربران از خالی شدن حساب‌هایشان مطرح شد. طبق بررسی‌های مؤسسه گلکسی، حدود ۱۲۰۰ بیت‌کوین در معرض خطر قرار گرفته و ۲۲ آدرس تپ‌روت در اوایل دسامبر به همین روش خالی شده‌اند. این حادثه پس از سرقت ۸۶ میلیون دلاری در ماه اکتبر رخ می‌دهد که ناشی از دستکاری کیف پول‌ها توسط فروشندگان واسطه بود.",
+    "why_it_matters": "به‌خطر افتادن حدود ۱۲۰۰ بیت‌کوین نشان می‌دهد حتی کیف‌پول‌های سخت‌افزاری نیز در برابر خطاهای نرم‌افزاری نفوذپذیر هستند.",
+    "source_name": "The Verge",
+    "source_url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
+    "image_prompt": "A realistic editorial photograph of a cryptocurrency hardware wallet device placed on a dark wooden office desk beside an open laptop displaying market data, moody ambient lighting, 16:9 aspect ratio, no text, no logo.",
+    "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200"
+  },
   "last_published_url": null,
   "update_offset": 0,
-  "processed_callbacks": []
+  "processed_callbacks": [],
+  "pending_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+  "pending_created_at": "2026-12-13T09:12:05.664460+00:00"
 }
