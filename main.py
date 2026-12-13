@@ -49,7 +49,15 @@ def make_image(prompt,path):
 def daily():
     state=read_state()
     if state.get("pending"):
-        print("An article is already awaiting a decision.")
+        if state.get("pending_preview_sent"):
+            print("An article is already awaiting a decision; preview was already sent.")
+            return
+        article=state["pending"]
+        print("Retrying delivery of the pending Telegram preview.")
+        send_preview(os.environ["TELEGRAM_BOT_TOKEN"],os.environ["ADMIN_USER_ID"],article,state.get("pending_image_url"))
+        state["pending_preview_sent"]=True
+        save_state(state)
+        print("Telegram preview sent.")
         return
     article=select_article(state.get("last_published_url"))
     if not article:
@@ -58,8 +66,11 @@ def daily():
     state["pending"]=article
     state["pending_image_url"]=article.get("source_image_url") or None
     state["pending_created_at"]=datetime.now(timezone.utc).isoformat()
+    state["pending_preview_sent"]=False
     save_state(state)
     send_preview(os.environ["TELEGRAM_BOT_TOKEN"],os.environ["ADMIN_USER_ID"],article,article.get("source_image_url"))
+    state["pending_preview_sent"]=True
+    save_state(state)
     print("Telegram preview sent.")
 
 def poll():
