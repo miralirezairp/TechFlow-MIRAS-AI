@@ -1,10 +1,10 @@
-import base64, json, os, sys
+import base64, json, os, sys, time
 from datetime import datetime, timezone
 import requests
 from google import genai
 from google.genai import types
 from techflow.news_engine import select_article
-from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates
+from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates, send_status
 
 REPO=os.getenv("GITHUB_REPOSITORY","miralirezairp/TechFlow-MIRAS-AI")
 BRANCH=os.getenv("GITHUB_REF_NAME","main")
@@ -78,31 +78,55 @@ def poll():
     admin=str(os.environ["ADMIN_USER_ID"])
     channel=os.environ["TELEGRAM_CHANNEL_ID"]
     state=read_state()
-    for update in get_updates(token,int(state.get("update_offset",0))):
-        state["update_offset"]=max(int(state.get("update_offset",0)),int(update["update_id"])+1)
-        cb=update.get("callback_query")
-        if not cb: continue
-        cid=cb["id"]
-        if cid in state.get("processed_callbacks",[]): continue
-        pending=state.get("pending")
-        if str(cb.get("from",{}).get("id")) != admin:
-            answer_callback(token,cid,"اجازه دسترسی ندارید.")
-        elif not pending:
-            answer_callback(token,cid,"خبر در انتظار تأیید وجود ندارد.")
-        elif cb.get("data")=="approve":
-            publish(token,channel,pending,state.get("pending_image_url"))
-            state["last_published_url"]=pending["source_url"]
-            state["pending"]=None
-            state["pending_image_url"]=None
-            answer_callback(token,cid,"خبر در کانال منتشر شد.")
-        elif cb.get("data")=="reject":
-            state["pending"]=None
-            state["pending_image_url"]=None
-            answer_callback(token,cid,"خبر رد شد.")
-        else: answer_callback(token,cid,"درخواست نامعتبر است.")
-        state.setdefault("processed_callbacks",[]).append(cid)
-        state["processed_callbacks"]=state["processed_callbacks"][-100:]
-    save_state(state)
+    offset=int(state.get("update_offset",0))
+    deadline=time.monotonic()+260
+    print("Telegram listener started; long-polling for up to 260 seconds.")
+    while time.monotonic()<deadline:
+        updates=get_updates(token,offset,timeout=40)
+        if not updates:
+            continue
+        print(f"Received {len(updates)} Telegram update(s).")
+        for update in updates:
+            offset=max(offset,int(update["update_id"])+1)
+            cb=update.get("callback_query")
+            if not cb:
+                continue
+            cid=cb["id"]
+            if cid in state.get("processed_callbacks",[]):
+                answer_callback(token,cid,"این درخواست قبلاً پردازش شده است.")
+                continue
+            pending=state.get("pending")
+            if str(cb.get("from",{}).get("id")) != admin:
+                answer_callback(token,cid,"اجازه دسترسی ندارید.")
+            elif not pending:
+                answer_callback(token,cid,"خبر در انتظار تأیید وجود ندارد.")
+            elif cb.get("data")=="approve":
+                # Stop Telegram's loading indicator immediately, before publishing.
+                answer_callback(token,cid,"در حال انتشار خبر...")
+                try:
+                    publish(token,channel,pending,state.get("pending_image_url"))
+                    state["last_published_url"]=pending["source_url"]
+                    state["pending"]=None
+                    state["pending_image_url"]=None
+                    state["pending_preview_sent"]=False
+                    send_status(token,admin,"✅ خبر با موفقیت در کانال منتشر شد.")
+                    print("Article published successfully.")
+                except Exception as exc:
+                    print("Publish failed:",repr(exc))
+                    send_status(token,admin,f"❌ انتشار ناموفق بود. خبر همچنان در انتظار تأیید است.\nخطا: {str(exc)[:700]}")
+            elif cb.get("data")=="reject":
+                answer_callback(token,cid,"خبر رد شد.")
+                state["pending"]=None
+                state["pending_image_url"]=None
+                state["pending_preview_sent"]=False
+                send_status(token,admin,"خبر رد شد و از صف انتظار خارج شد.")
+            else:
+                answer_callback(token,cid,"درخواست نامعتبر است.")
+            state["update_offset"]=offset
+            state.setdefault("processed_callbacks",[]).append(cid)
+            state["processed_callbacks"]=state["processed_callbacks"][-100:]
+            save_state(state)
+    print("Telegram listener window finished.")
 
 if __name__=="__main__":
     if len(sys.argv)!=2 or sys.argv[1] not in ("daily","poll"): raise SystemExit("Use: python main.py daily|poll")
