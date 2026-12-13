@@ -23,6 +23,9 @@ def read_state():
     state["_sha"] = result["sha"]
     state.setdefault("pending_articles", [])
     state.setdefault("last_published_urls", [])
+    old_published = state.pop("last_published_url", None)
+    if old_published and old_published not in state["last_published_urls"]:
+        state["last_published_urls"].append(old_published)
     state.setdefault("processed_callbacks", [])
     # Migrate the previous single-pending format without losing the outstanding item.
     legacy = state.pop("pending", None)
@@ -32,7 +35,7 @@ def read_state():
             "id": legacy_id,
             "article": legacy,
             "image_url": state.pop("pending_image_url", None) or legacy.get("source_image_url"),
-            "preview_sent": bool(state.pop("pending_preview_sent", False))
+            "preview_sent": False
         })
     return state
 
