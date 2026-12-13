@@ -3,9 +3,13 @@ API = "https://api.telegram.org/bot{}/{}"
 
 def call(token, method, data=None, files=None):
     r = requests.post(API.format(token,method), data=data, files=files, timeout=60)
-    r.raise_for_status()
-    payload = r.json()
-    if not payload.get("ok"): raise RuntimeError(str(payload))
+    try:
+        payload = r.json()
+    except ValueError:
+        r.raise_for_status()
+        raise RuntimeError(f"Telegram returned a non-JSON response (HTTP {r.status_code}).")
+    if not payload.get("ok"):
+        raise RuntimeError(f"Telegram API {method} failed (HTTP {r.status_code}): {payload.get('description', payload)}")
     return payload["result"]
 
 def send_preview(token, admin, article, image_url=None):
