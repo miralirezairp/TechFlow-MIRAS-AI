@@ -44,7 +44,7 @@ def enrich(item, category, category_description):
         image_url = image_tag.get("content", "").strip() if image_tag else ""
         for tag in soup(["script", "style", "nav", "footer", "header", "aside"]):
             tag.decompose()
-        text = re.sub(r"\\s+", " ", soup.get_text(" ", strip=True))[:9000]
+        text = re.sub(r"\s+", " ", soup.get_text(" ", strip=True))[:9000]
     except requests.RequestException:
         image_url = ""
 
@@ -67,7 +67,7 @@ def enrich(item, category, category_description):
     raw = (response.text or "").strip()
     if raw == "SKIP":
         return None
-    raw = re.sub(r"^```(?:json)?\\s*|\\s*```$", "", raw, flags=re.I)
+    raw = re.sub(r"^```(?:json)?\s*|\s*```$", "", raw, flags=re.I)
     article = json.loads(raw)
     keys = ["headline", "summary", "body", "why_it_matters", "source_name", "source_url", "image_prompt"]
     if not all(article.get(k) for k in keys):
