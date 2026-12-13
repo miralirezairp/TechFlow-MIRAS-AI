@@ -14,15 +14,21 @@ def send_preview(token, admin, article, image_url=None):
         {"text":"✅ تأیید و انتشار","callback_data":"approve"},
         {"text":"❌ رد خبر","callback_data":"reject"}]]}
     if image_url:
-        return call(token,"sendPhoto",{"chat_id":admin,"photo":image_url,"caption":caption,
-            "reply_markup":json.dumps(keyboard,ensure_ascii=False)})
+        try:
+            return call(token,"sendPhoto",{"chat_id":admin,"photo":image_url,"caption":caption,
+                "reply_markup":json.dumps(keyboard,ensure_ascii=False)})
+        except Exception as exc:
+            print("Source image unavailable; sending text preview:", exc)
     return call(token,"sendMessage",{"chat_id":admin,"text":caption,
         "reply_markup":json.dumps(keyboard,ensure_ascii=False)})
 
 def publish(token, channel, article, image_url):
     caption = (f"{article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n💡 چرا مهم است؟ {article['why_it_matters']}\n\n🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n#تکنولوژی #هوش_مصنوعی")[:1020]
     if image_url:
-        return call(token,"sendPhoto",{"chat_id":channel,"photo":image_url,"caption":caption})
+        try:
+            return call(token,"sendPhoto",{"chat_id":channel,"photo":image_url,"caption":caption})
+        except Exception as exc:
+            print("Source image unavailable; publishing text:", exc)
     return call(token,"sendMessage",{"chat_id":channel,"text":caption})
 
 def answer_callback(token, callback_id, message):
