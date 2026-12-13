@@ -1,0 +1,101 @@
+import base64, json, os, sys
+from datetime import datetime, timezone
+from pathlib import Path
+import requests
+from google import genai
+from google.genai import types
+from techflow.news_engine import select_article
+from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates
+
+REPO=os.getenv("GITHUB_REPOSITORY","miralirezairp/TechFlow-MIRAS-AI")
+BRANCH=os.getenv("GITHUB_REF_NAME","main")
+IMAGE_PATH="pending_image.jpg"
+IMAGE_URL=f"https://raw.githubusercontent.com/{REPO}/{BRANCH}/{IMAGE_PATH}"
+
+def gh(method,path,payload=None):
+    headers={"Authorization":f"Bearer {os.environ['GITHUB_TOKEN']}","Accept":"application/vnd.github+json"}
+    r=requests.request(method,f"https://api.github.com/repos/{REPO}/contents/{path}",headers=headers,json=payload,timeout=30)
+    if r.status_code==404: return None
+    r.raise_for_status()
+    return r.json()
+
+def read_state():
+    result=gh("GET","state.json")
+    if not result: return {"pending":None,"last_published_url":None,"update_offset":0,"processed_callbacks":[]}
+    state=json.loads(base64.b64decode(result["content"]).decode())
+    state["_sha"]=result["sha"]
+    return state
+
+def write_file(path,data,message,sha=None):
+    payload={"message":message,"content":base64.b64encode(data).decode(),"branch":BRANCH}
+    if sha: payload["sha"]=sha
+    return gh("PUT",path,payload)
+
+def save_state(state):
+    sha=state.pop("_sha",None)
+    result=write_file("state.json",(json.dumps(state,ensure_ascii=False,indent=2)+"\n").encode(),"Update TechFlow state",sha)
+    state["_sha"]=result["content"]["sha"]
+    return state
+
+def make_image(prompt,path):
+    client=genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    response=client.models.generate_content(
+        model=os.getenv("GEMINI_IMAGE_MODEL","gemini-3.1-flash-lite-image"),
+        contents=prompt+" Generate a realistic editorial technology image, landscape 16:9, no text, no logo, no watermark.",
+        config=types.GenerateContentConfig(response_modalities=["TEXT","IMAGE"]))
+    for part in response.parts:
+        if part.inline_data:
+            part.as_image().save(path)
+            return
+    raise RuntimeError("Gemini returned no image.")
+
+def daily():
+    state=read_state()
+    if state.get("pending"):
+        print("An article is already awaiting a decision.")
+        return
+    article=select_article(state.get("last_published_url"))
+    if not article:
+        print("No suitable article found.")
+        return
+    path=Path(IMAGE_PATH)
+    make_image(article["image_prompt"],str(path))
+    write_file(IMAGE_PATH,path.read_bytes(),"Save generated news image")
+    state["pending"]=article
+    state["pending_created_at"]=datetime.now(timezone.utc).isoformat()
+    save_state(state)
+    send_preview(os.environ["TELEGRAM_BOT_TOKEN"],os.environ["ADMIN_USER_ID"],article,str(path))
+    print("Telegram preview sent.")
+
+def poll():
+    token=os.environ["TELEGRAM_BOT_TOKEN"]
+    admin=str(os.environ["ADMIN_USER_ID"])
+    channel=os.environ["TELEGRAM_CHANNEL_ID"]
+    state=read_state()
+    for update in get_updates(token,int(state.get("update_offset",0))):
+        state["update_offset"]=max(int(state.get("update_offset",0)),int(update["update_id"])+1)
+        cb=update.get("callback_query")
+        if not cb: continue
+        cid=cb["id"]
+        if cid in state.get("processed_callbacks",[]): continue
+        pending=state.get("pending")
+        if str(cb.get("from",{}).get("id")) != admin:
+            answer_callback(token,cid,"اجازه دسترسی ندارید.")
+        elif not pending:
+            answer_callback(token,cid,"خبر در انتظار تأیید وجود ندارد.")
+        elif cb.get("data")=="approve":
+            publish(token,channel,pending,IMAGE_URL)
+            state["last_published_url"]=pending["source_url"]
+            state["pending"]=None
+            answer_callback(token,cid,"خبر در کانال منتشر شد.")
+        elif cb.get("data")=="reject":
+            state["pending"]=None
+            answer_callback(token,cid,"خبر رد شد.")
+        else: answer_callback(token,cid,"درخواست نامعتبر است.")
+        state.setdefault("processed_callbacks",[]).append(cid)
+        state["processed_callbacks"]=state["processed_callbacks"][-100:]
+    save_state(state)
+
+if __name__=="__main__":
+    if len(sys.argv)!=2 or sys.argv[1] not in ("daily","poll"): raise SystemExit("Use: python main.py daily|poll")
+    daily() if sys.argv[1]=="daily" else poll()
