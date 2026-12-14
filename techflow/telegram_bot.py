@@ -1,6 +1,7 @@
 import json, requests
 
 API = "https://api.telegram.org/bot{}/{}"
+FALLBACK_CHANNEL = "@aimiraschanneltest"
 
 
 def call(token, method, data=None, files=None):
@@ -19,8 +20,6 @@ def call(token, method, data=None, files=None):
 
 
 def delete_webhook(token):
-    # getUpdates and a configured webhook cannot be used at the same time.
-    # Preserve queued updates so pending approval clicks are not discarded.
     return call(token, "deleteWebhook", {"drop_pending_updates": "false"})
 
 
@@ -65,16 +64,45 @@ def publish(token, channel, article, image_url):
         f"🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n"
         "#تکنولوژی #هوش_مصنوعی"
     )[:1020]
-    if image_url:
+
+    # The configured numeric chat ID may be stale or incorrect. Retry the
+    # known public destination by username only when Telegram says chat not found.
+    destinations = [str(channel)]
+    if FALLBACK_CHANNEL not in destinations:
+        destinations.append(FALLBACK_CHANNEL)
+
+    last_error = None
+    for destination in destinations:
+        if image_url:
+            try:
+                return call(token, "sendPhoto", {
+                    "chat_id": destination,
+                    "photo": image_url,
+                    "caption": caption
+                })
+            except Exception as exc:
+                last_error = exc
+                if "chat not found" in str(exc).lower():
+                    print(f"Channel ID {destination} not found; trying next destination.")
+                    continue
+                print("Source image unavailable; trying text publication:", exc)
+
         try:
-            return call(token, "sendPhoto", {
-                "chat_id": channel,
-                "photo": image_url,
-                "caption": caption
+            return call(token, "sendMessage", {
+                "chat_id": destination,
+                "text": caption
             })
         except Exception as exc:
-            print("Source image unavailable; publishing text:", exc)
-    return call(token, "sendMessage", {"chat_id": channel, "text": caption})
+            last_error = exc
+            if "chat not found" in str(exc).lower():
+                print(f"Channel {destination} not found; trying next destination.")
+                continue
+            raise
+
+    raise RuntimeError(
+        f"Could not find the destination channel using configured ID or {FALLBACK_CHANNEL}. "
+        f"Last Telegram error: {last_error}"
+    )
 
 
 def answer_callback(token, callback_id, message):
