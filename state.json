@@ -68,5 +68,14 @@
       "preview_sent": true
     }
   ],
-  "last_published_urls": []
+  "last_published_urls": [],
+  "processed_articles": [
+    {
+      "article_id": "030b996a39",
+      "action": "approve",
+      "callback_id": "289938049738745169",
+      "status": "processing",
+      "claimed_at": "2026-12-14T15:44:13.218Z"
+    }
+  ]
 }
