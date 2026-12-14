@@ -8,7 +8,7 @@ on:
     types: [completed]
 permissions:
   contents: write
-actions: write
+  actions: write
 concurrency:
   group: techflow-state
   cancel-in-progress: false
