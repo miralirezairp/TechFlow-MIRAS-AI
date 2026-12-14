@@ -76,6 +76,13 @@
       "callback_id": "289938049738745169",
       "status": "processing",
       "claimed_at": "2026-12-14T15:44:13.218Z"
+    },
+    {
+      "article_id": "764fda784a",
+      "action": "approve",
+      "callback_id": "289938047174630341",
+      "status": "processing",
+      "claimed_at": "2026-12-14T15:44:38.726Z"
     }
   ]
 }
