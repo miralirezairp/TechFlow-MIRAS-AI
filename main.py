@@ -58,6 +58,15 @@ def daily():
         raise RuntimeError("Missing GitHub Actions secrets: " + ", ".join(missing))
 
     state = read_state()
+    try:
+        send_status(
+            os.environ["TELEGRAM_BOT_TOKEN"],
+            os.environ["ADMIN_USER_ID"],
+            "⏳ تولید خبرهای جدید TechFlow شروع شد؛ منابع در حال بررسی هستند."
+        )
+    except Exception as exc:
+        print(f"Could not send start notification: {exc}", flush=True)
+
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
     print("Selecting one story from each of three technology categories.")
