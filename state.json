@@ -1,6 +1,23 @@
 {
   "update_offset": 344985067,
   "processed_callbacks": [],
-  "pending_articles": [],
+  "pending_articles": [
+    {
+      "id": "7b20c8fa65",
+      "article": {
+        "headline": "آغاز فعالیت روزانه کامیون‌های خودران کودیاک برای حمل بار ایکیا در تگزاس",
+        "summary": "استارتاپ کودیاک با حذف کامل رانندگان ایمنی، خدمات روزانه حمل بار خودران را در بزرگراه‌های عمومی میان دالاس و هیوستون برای ایکیا کلید زد. این عملیات تجاری پس از چهار سال آزمایش‌های تحت نظارت و طی ۸۰۰ هزار مایل اجرایی شده است.",
+        "body": "استارتاپ کودیاک رانندگان ایمنی انسان را از کامیون‌های باری سنگین خود در بزرگراه‌های عمومی تگزاس کنار گذاشت و انتقال روزانه بار برای شرکت ایکیا بین دالاس و هیوستون را آغاز کرد. این عملیات پس از چهار سال آزمایش با نظارت انسان، پیمایش ۸۰۰ هزار مایل و جابه‌جایی نزدیک به ۱۴۰۰ محموله اجرایی شده است. در مرحله نخست، پنج کامیون خودران سفرهای شبانه تک‌مسیره انجام می‌دهند، در حالی که ناوگانی متشکل از ۳۰ کامیون دارای راننده نیز برای سایر شرکا به کار خود ادامه می‌دهند. کودیاک برای راه‌اندازی این ناوگان از تجربه به‌کارگیری ۳۷ کامیون خودران در جاده‌های خصوصی حوزه پرمین و سیستم پایش شبانه‌روزی مرکز فرماندهی بهره برده است. با اینکه رقبایی مانند آئورورا سرمایه‌های میلیاردی جذب کرده‌اند، مدیرعامل کودیاک تأکید دارد این شرکت با جذب حدود ۴۵۰ میلیون دلار توانسته بدون هزینه‌های هنگفت، فناوری خودران را تجاری‌سازی کند. کودیاک قصد دارد پس از تثبیت این مسیرها، خدمات خود را در سال ۲۰۲۷ به تمام‌ساعات شبانه‌روز توسعه دهد.",
+        "why_it_matters": "راه‌اندازی ناوگان تجاری کاملاً بدون راننده در بزرگراه‌های عمومی گامی کلیدی در تحول صنعت لجستیک و اثبات تجاری‌سازی فناوری خودران به شمار می‌رود.",
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+        "image_prompt": "An editorial photograph of a modern autonomous heavy-duty semi-truck driving along a multi-lane highway at night in Texas, rooftop sensors and lidar units subtly visible, cinematic highway illumination, motion blur on asphalt, wide shot, realistic documentary style, 16:9 aspect ratio, no text, no logos",
+        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Kodiak_Driverless_5_1.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+        "category": "industry"
+      },
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/Kodiak_Driverless_5_1.jpg?quality=90&strip=all&crop=0%2C3.4613147178592%2C100%2C93.077370564282&w=1200",
+      "preview_sent": false
+    }
+  ],
   "last_published_urls": []
 }
