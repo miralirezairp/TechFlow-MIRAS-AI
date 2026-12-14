@@ -2,7 +2,7 @@ import base64, hashlib, json, os, sys, time
 from datetime import datetime, timezone
 import requests
 from techflow.news_engine import select_articles
-from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates, send_status
+from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates, send_status, delete_webhook
 
 REPO = os.getenv("GITHUB_REPOSITORY", "miralirezairp/TechFlow-MIRAS-AI")
 BRANCH = os.getenv("GITHUB_REF_NAME", "main")
@@ -27,6 +27,13 @@ def read_state():
     if old_published and old_published not in state["last_published_urls"]:
         state["last_published_urls"].append(old_published)
     state.setdefault("processed_callbacks", [])
+    # Remove damaged legacy drafts containing literal placeholder text from prior manual edits.
+    required_fields = ("headline", "summary", "body", "why_it_matters", "source_name", "source_url")
+    state["pending_articles"] = [
+        item for item in state["pending_articles"]
+        if isinstance(item.get("article"), dict)
+        and all(item["article"].get(key) and item["article"].get(key) != "..." for key in required_fields)
+    ]
     # Migrate the previous single-pending format without losing the outstanding item.
     legacy = state.pop("pending", None)
     if legacy and not any(x.get("article", {}).get("source_url") == legacy.get("source_url") for x in state["pending_articles"]):
@@ -122,6 +129,9 @@ def poll():
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     admin = str(os.environ["ADMIN_USER_ID"])
     channel = os.environ["TELEGRAM_CHANNEL_ID"]
+    # Telegram rejects getUpdates while a webhook is configured. Disable the old webhook first.
+    delete_webhook(token)
+    print("Telegram webhook removed; polling mode is active.", flush=True)
     state = read_state()
     offset = int(state.get("update_offset", 0))
     deadline = time.monotonic() + 260
@@ -139,6 +149,8 @@ def poll():
             cid = cb["id"]
             if cid in state.get("processed_callbacks", []):
                 answer_callback(token, cid, "این درخواست قبلاً پردازش شده است.")
+                state["update_offset"] = offset
+                save_state(state)
                 continue
             if str(cb.get("from", {}).get("id")) != admin:
                 answer_callback(token, cid, "اجازه دسترسی ندارید.")
