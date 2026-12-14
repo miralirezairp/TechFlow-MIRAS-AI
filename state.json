@@ -1,67 +1,6 @@
 {
   "update_offset": 344985067,
   "processed_callbacks": [],
-  "pending_created_at": "2026-12-13T09:12:05.664460+00:00",
-  "pending_preview_sent": true,
-  "pending_articles": [
-    {
-      "id": "b23c4543da",
-      "article": {
-        "headline": "هشدار لجر به کاربران تپ‌روت بیت‌کوین برای انتقال فوری دارایی‌ها به دلیل نقص امنیتی",
-        "summary": "...",
-        "body": "...",
-        "why_it_matters": "...",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/tech/1055404/ledger-tells-taproot-users-to-move-funds",
-        "image_prompt": "...",
-        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/01/STK428_CRYPTO_3_D.jpg"
-      },
-      "image_url": "...",
-      "preview_sent": false
-    },
-    {
-      "id": "1221b6ac42",
-      "article": {
-        "headline": "مهار حملات سایبری عامل‌های هوش مصنوعی با تله‌های بازی ویدیویی",
-        "summary": "...",
-        "body": "...",
-        "why_it_matters": "...",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1055420/researchers-derailed-ai-cyberattacks-with-video-games",
-        "category": "ai"
-      },
-      "image_url": "...",
-      "preview_sent": true
-    },
-    {
-      "id": "764fda784a",
-      "article": {
-        "headline": "مدیرعامل استک اورفلو: توسعه نرم‌افزار به مدیریت ایجنت‌های هوش مصنوعی تبدیل شده است",
-        "summary": "...",
-        "body": "...",
-        "why_it_matters": "...",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/podcast/1049447/stack-overflow-ceo-prashanth-chandrasekar-ai-coding-agents-claude-code-codex",
-        "category": "ai"
-      },
-      "image_url": "...",
-      "preview_sent": true
-    },
-    {
-      "id": "030b996a39",
-      "article": {
-        "headline": "سینتی‌سایزر First Love با رابط لمسی و طراحی متفاوت معرفی شد",
-        "summary": "...",
-        "body": "...",
-        "why_it_matters": "...",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/tech/1055401/first-love-synthesizer-hands-on",
-        "category": "gadgets"
-      },
-      "image_url": "...",
-      "preview_sent": true
-    }
-  ],
-  "last_published_urls": [],
-  "processed_articles": []
+  "pending_articles": [],
+  "last_published_urls": []
 }
