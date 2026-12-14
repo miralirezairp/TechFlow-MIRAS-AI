@@ -52,13 +52,26 @@ def save_state(state):
     return state
 
 def daily():
+    required = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID", "GITHUB_TOKEN")
+    missing = [name for name in required if not os.getenv(name)]
+    if missing:
+        raise RuntimeError("Missing GitHub Actions secrets: " + ", ".join(missing))
+
     state = read_state()
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
     print("Selecting one story from each of three technology categories.")
     selected = select_articles(excluded)
     if not selected:
-        print("No suitable articles found.")
+        message = (
+            "امروز خبر تازه و واجد شرایطی در منابع RSS پیدا نشد. "
+            "اجرای بعدی دوباره منابع را بررسی می‌کند."
+        )
+        print(message, flush=True)
+        try:
+            send_status(os.environ["TELEGRAM_BOT_TOKEN"], os.environ["ADMIN_USER_ID"], message)
+        except Exception as exc:
+            print(f"Could not notify admin: {exc}", flush=True)
         return
 
     existing_ids = {x.get("id") for x in state["pending_articles"]}
