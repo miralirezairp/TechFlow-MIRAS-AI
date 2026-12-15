@@ -1,12 +1,13 @@
 {
-  "update_offset": 344985098,
+  "update_offset": 344985099,
   "processed_callbacks": [
     "289938047962088755",
     "289938050457040148",
     "289938048645500895",
     "289938046813978647",
     "289938047649009236",
-    "289938048265826998"
+    "289938048265826998",
+    "289938047391829246"
   ],
   "pending_articles": [
     {
@@ -24,25 +25,10 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/04/dollar-signs-data-center.png?w=1024",
       "preview_sent": true
-    },
-    {
-      "id": "aa83af113e",
-      "article": {
-        "headline": "اوراکل: تأمین مالی توسعه زیرساخت‌های هوش مصنوعی تا سال ۲۰۳۰ تضمین شده است",
-        "summary": "شرکت اوراکل اعلام کرد که چرخه سرمایه‌گذاری برای ساخت مراکز داده هوش مصنوعی تا سال مالی ۲۰۳۰ به‌طور کامل تأمین مالی شده است. این شرکت همچنین از درآمد فصلی ۲۲.۱ میلیارد دلاری و پیشبرد پروژه‌های کلان زیرساختی خود خبر داد.",
-        "body": "شرکت اوراکل در گزارش مالی سه‌ماهه دوم سال مالی ۲۰۲۷ اعلام کرد که سرمایه‌گذاری برای توسعه زیرساخت‌های هوش مصنوعی تا سال ۲۰۳۰، بدون احتساب بازتأمین بدهی‌های فعلی، کاملاً تأمین مالی شده است. این شرکت توانست با ثبت درآمد ۲۲.۱ میلیارد دلاری، فراتر از انتظارات وال‌استریت عمل کند، هرچند جریان نقدی آزاد منفی ۲۴.۴ میلیارد دلاری ناشی از هزینه‌های ساخت مراکز داده را گزارش داد. تعهدات باقی‌مانده اجرایی اوراکل نیز به رقم چشمگیر ۶۳۸ میلیارد دلار رسیده است. اوراکل همچنین از اتمام زودهنگام ساخت پردیس دیتاسنتر مقیاس گیگاواتی خود در تگزاس خبر داد. برای مدیریت هزینه‌ها و عدم فشار بر سود حاصل از فروش نرم‌افزار، این غول فناوری اقدام به تعویق ۱۱۰ میلیارد دلار هزینه نقد اولیه کرده که شامل ۴۰ میلیارد دلار پیش‌پرداخت مشتریان، ۴۵ میلیارد دلار سخت‌افزار ارائه‌شده توسط مشتری و ۲۵ میلیارد دلار تأمین مالی از طریق فروشندگان است. با وجود نوسانات ارزش سهام به دلیل نگرانی‌های مربوط به پایداری بازار هوش مصنوعی، مدیریت اوراکل اطمینان داده که ساخت دیتاسنترها با قدرت ادامه دارد.",
-        "why_it_matters": "تأمین مالی گسترده اوراکل نشان‌دهنده ابعاد عظیم سرمایه‌گذاری ابری و وابستگی متقابل غول‌های هوش مصنوعی در توسعه زیرساخت‌ها است.",
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-        "image_prompt": "A modern, massive high-tech AI data center campus at dusk with industrial cooling systems and glowing server facilities, editorial photograph, 16:9 aspect ratio, highly detailed, realistic industrial architecture, soft twilight lighting, no text, no logos",
-        "source_image_url": "https://techcrunch.com/wp-content/uploads/2025/09/GettyImages-2234339951.jpg?resize=1200,800",
-        "category": "industry"
-      },
-      "image_url": "https://techcrunch.com/wp-content/uploads/2025/09/GettyImages-2234339951.jpg?resize=1200,800",
-      "preview_sent": true
     }
   ],
   "last_published_urls": [
-    "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas"
+    "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+    "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
   ]
 }
