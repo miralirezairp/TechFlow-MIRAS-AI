@@ -1,5 +1,5 @@
 {
-  "update_offset": 344985099,
+  "update_offset": 344985100,
   "processed_callbacks": [
     "289938047962088755",
     "289938050457040148",
@@ -7,28 +7,13 @@
     "289938046813978647",
     "289938047649009236",
     "289938048265826998",
-    "289938047391829246"
+    "289938047391829246",
+    "289938048230219322"
   ],
-  "pending_articles": [
-    {
-      "id": "34bcc91bb8",
-      "article": {
-        "headline": "فروش سریع کلاستر پردازنده‌های گرافیکی رهاشده مایکروسافت توسط اوراکل با قیمت بالاتر",
-        "summary": "شرکت اوراکل اعلام کرد پس از عدم تمدید قرارداد کلاستر بزرگ پردازنده‌های گرافیکی مایکروسافت، این زیرساخت را ظرف چند ساعت با ۱۲ درصد قیمت بالاتر به مشتری جدیدی واگذار کرده است.",
-        "body": "شرکت اوراکل در جریان گزارش مالی فصلی خود تأیید کرد که مایکروسافت قرارداد بزرگ استفاده از خدمات ابری این شرکت را تمدید نکرده است. به گفته کلی مگورک، یکی از مدیران ارشد اوراکل، مایکروسافت سه سال پیش برای تأمین نیازهای پردازشی موتور بینگ، بزرگ‌ترین کلاستر پردازنده‌های گرافیکی را اجاره کرده بود، اما چند ماه پیش از پایان همکاری در این بخش خبر داد. با این حال، به دلیل تقاضای شدید بازار، اوراکل توانست پیش از تحویل سخت‌افزار، این کلاستر را با ۱۲ درصد قیمت بالاتر به مشتری جدیدی واگذار کند. این زیرساخت ظرف شش و نیم ساعت بازتنظیم شد و در اختیار مشتری جدید قرار گرفت. هدف اوراکل این بود که نشان دهد تقاضا برای زیرساخت‌های هوش مصنوعی همچنان بسیار بالاست و سرمایه‌گذاری‌ها بازدهی دارند. اوراکل در این دوره ۴۲ میلیارد دلار قرارداد جدید با شرکت‌هایی مانند گوگل و متا ثبت کرده است.",
-        "why_it_matters": "این رویداد نشان‌دهنده تقاضای بسیار بالا برای توان پردازشی هوش مصنوعی است که ریسک لغو قراردادهای ابری بزرگ را کاهش می‌دهد.",
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
-        "image_prompt": "A modern high-tech data center interior filled with illuminated server racks housing powerful GPU clusters, glowing with soft blue and green indicator lights, clean industrial editorial photography, cinematic lighting, 16:9 aspect ratio, no text, no logos.",
-        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/04/dollar-signs-data-center.png?w=1024",
-        "category": "ai"
-      },
-      "image_url": "https://techcrunch.com/wp-content/uploads/2026/04/dollar-signs-data-center.png?w=1024",
-      "preview_sent": true
-    }
-  ],
+  "pending_articles": [],
   "last_published_urls": [
     "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
-    "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/"
+    "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+    "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/"
   ]
 }
