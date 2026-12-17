@@ -11,7 +11,56 @@
     "289938048230219322",
     "289938049455886145"
   ],
-  "pending_articles": [],
+  "pending_articles": [
+    {
+      "id": "1602d01abd",
+      "article": {
+        "headline": "رشد خیره‌کننده استارتاپ Higgsfield با ابزارهای حرفه‌ای ویدیو هوش مصنوعی",
+        "summary": "استارتاپ تولید ویدیوی هوش مصنوعی Higgsfield با تمرکز بر ابزارهای حرفه‌ای کنترل دوربین و ترکیب مدل‌های مختلف، به درآمد سالانه ۳۳۳ میلیون دلار رسیده است.",
+        "body": "استارتاپ هوش مصنوعی Higgsfield که در زمینه تولید و ویرایش حرفه‌ای ویدیو فعالیت می‌کند، به یکی از سریع‌ترین شرکت‌های در حال رشد در این حوزه تبدیل شده است. این شرکت سه‌ساله که در سانفرانسیسکو و قزاقستان فعالیت دارد، طبق گزارش‌ها در آستانه نهایی کردن دور جدید تامین مالی با ارزش‌گذاری حدود ۱۵ میلیارد دلار قرار دارد. به گفته هم‌بنیان‌گذاران، درآمد سالانه تکرارشونده شرکت طی یک سال از صفر به ۳۳۳ میلیون دلار رسیده است. نقطه عطف این استارتاپ زمانی رقم خورد که با الهام از پیکسار، هنرمندان و مهندسان را در کنار هم قرار داد تا چالش کنترل زاویه دوربین، نورپردازی و تداوم بصری را برطرف کند. پلتفرم Higgsfield با عرضه ابزار DoP و مدل تصویری Soul، روی کاربران تجاری متمرکز شد. اکنون کاربران روزانه بیش از ۸ میلیون تصویر و ویدیو در این سامانه خلق می‌کنند و این پلتفرم علاوه بر فناوری اختصاصی، دسترسی به بیش از ۳۵ مدل خارجی را یکپارچه کرده است.",
+        "why_it_matters": "موفقیت Higgsfield نشان می‌دهد تقاضای تجاری در بازار ویدیوهای هوش مصنوعی از تولیدات تصادفی به سمت ابزارهای دقیق و حرفه‌ای فیلم‌سازی تغییر مسیر داده است.",
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+        "image_prompt": "A cinematic editorial wide shot of a modern film production studio and AI technology workspace, creative directors and machine learning engineers collaborating in front of large desktop monitors displaying cinematic video editing timelines and 3D camera path controls, soft ambient studio lighting, professional and realistic atmosphere, 16:9 aspect ratio, no text, no logos",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/01/Higgsfield-AI-generated-image-of-woman-with-lightening-eyes.png?resize=1200,760",
+        "category": "ai"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/01/Higgsfield-AI-generated-image-of-woman-with-lightening-eyes.png?resize=1200,760",
+      "preview_sent": false
+    },
+    {
+      "id": "fee296bf71",
+      "article": {
+        "headline": "کارکنان اپل: ویژن پرو مانند یک محصول مرده به نظر می‌رسد",
+        "summary": "گزارش‌های جدید نشان می‌دهد که موجودی هدست ویژن پرو در اکثر فروشگاه‌های اپل به پایان رسیده و این شرکت توسعه سخت‌افزار آن را تا حد زیادی متوقف کرده است. به نظر می‌رسد اپل تمرکز مهندسان خود را به سمت عینک‌های هوشمند و هوش مصنوعی معطوف کرده است.",
+        "body": "بر اساس گزارش جدید بلومبرگ، هدست واقعیت ترکیبی ویژن پرو اپل که قرار بود جایگزین آینده آیفون باشد، با افت شدید تقاضا روبرو شده و این شرکت به آرامی در حال کنار گذاشتن آن است. بررسی فروشگاه‌های اپل نشان می‌دهد که از میان ۲۶۹ فروشگاه این شرکت در ایالات متحده، تنها سه شعبه امکان ثبت سفارش آنلاین این دستگاه ۳۶۹۹ دلاری را برای تحویل حضوری فراهم کرده‌اند و حتی همین شعب نیز تا ماه فوریه موجودی نخواهند داشت. یکی از کارکنان خرده‌فروشی اپل به این رسانه اعلام کرده که این دستگاه عملاً شبیه به یک محصول مرده به نظر می‌رسد. علاوه بر این، گزارش‌ها حاکی از آن است که اپل توسعه سخت‌افزار جدید برای سری ویژن پرو را تا حد زیادی متوقف کرده و مهندسان خود را به پروژه‌های دیگر نظیر عینک‌های هوشمند و توسعه دستیار سیری منتقل کرده است. در حالی که این هدست‌ها با اقبال کمی روبرو شدند، بازار عینک‌های هوشمند سبک موفق‌تر بوده و تقاضای بالاتری را تجربه می‌کند.",
+        "why_it_matters": "توقف احتمالی توسعه ویژن پرو نشان‌دهنده ناکامی هدست‌های سنگین و گران‌قیمت و چرخش استراتژیک اپل به سمت عینک‌های هوشمند سبک‌تر است.",
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
+        "image_prompt": "An editorial close-up photograph of a futuristic mixed-reality headset resting on a minimalist wooden display table inside an empty modern tech retail store, soft ambient lighting, clean reflections on the glass visor, shallow depth of field, photorealistic, 16:9 aspect ratio, no text or logos",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2025/10/Apple-Vision-Pro-M5-and-R1-chips-251015_big.jpg.large_2x.jpg?w=1200",
+        "category": "gadgets"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2025/10/Apple-Vision-Pro-M5-and-R1-chips-251015_big.jpg.large_2x.jpg?w=1200",
+      "preview_sent": false
+    },
+    {
+      "id": "624cc6e8f0",
+      "article": {
+        "headline": "قابلیت‌های جدید تولید عکس و ویدیو به دستیار هوش مصنوعی میوز متا اضافه شد",
+        "summary": "متا قابلیت‌های جدید تولید تصویر و ویدیو را با معرفی دو مدل اختصاصی به دستیار هوش مصنوعی میوز افزود. این ابزار به کاربران امکان می‌دهد ویدیوهایی تا سقف ۳۰ ثانیه بسازند و آن‌ها را ویرایش کنند.",
+        "body": "مارک زاکربرگ، مدیرعامل متا، از افزودن قابلیت‌های تولید تصویر و ویدیو به دستیار هوش مصنوعی میوز خبر داد. این امکانات به لطف دو مدل جدید با نام‌های «میوز ویدیو ۲» و «میوز ایمیج ۲» فراهم شده که در آزمایشگاه‌های ابرهوشمندی متا توسعه یافته‌اند. با استفاده از این ابزارها، کاربران می‌توانند از طریق دستور متنی در برنامه میوز ویدیو و تصویر بسازند و حتی صحنه‌ها را بازنویسی و ویرایش کنند. متا این قابلیت‌ها را در قالب یک «استودیوی خلاقانه» معرفی کرده که برای ساخت تبلیغات توسط کسب‌وکارهای کوچک و محتواسازی برای تولیدکنندگان ویدیو کاربرد دارد. اگرچه مدل ویدیویی در حال حاضر ویدیوهایی تا سقف ۳۰ ثانیه می‌سازد، اما می‌تواند با دستورهای مناسب، کلیپ‌ها را به هم پیوند دهد و شخصیت‌ها و پس‌زمینه‌ها را با ثبات حفظ کند. این خروجی‌ها برای اشتراک‌گذاری در تمام شبکه‌ها و پیام‌رسان‌های متا طراحی شده‌اند و بخشی از برنامه‌های متا برای گسترش تعامل کاربران به شمار می‌روند.",
+        "why_it_matters": "توسعه ابزارهای تولید محتوا در پلتفرم‌های متا حضور هوش مصنوعی مولد را در شبکه‌های اجتماعی برای کاربران عادی و کسب‌وکارها پررنگ‌تر می‌کند.",
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
+        "image_prompt": "An editorial realistic photograph showing a modern tech office setting with a creative digital artist using a smartphone and laptop to generate and edit AI-powered video content, vibrant ambient studio lighting, high details, 16:9 aspect ratio, no text, no logos.",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+        "category": "industry"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
+      "preview_sent": false
+    }
+  ],
   "last_published_urls": [
     "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
     "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
