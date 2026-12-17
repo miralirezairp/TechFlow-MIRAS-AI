@@ -1,5 +1,5 @@
 {
-  "update_offset": 344985109,
+  "update_offset": 344985110,
   "processed_callbacks": [
     "289938047962088755",
     "289938050457040148",
@@ -10,25 +10,10 @@
     "289938047391829246",
     "289938048230219322",
     "289938049455886145",
-    "289938050717959311"
+    "289938050717959311",
+    "289938049836053276"
   ],
   "pending_articles": [
-    {
-      "id": "fee296bf71",
-      "article": {
-        "headline": "کارکنان اپل: ویژن پرو مانند یک محصول مرده به نظر می‌رسد",
-        "summary": "گزارش‌های جدید نشان می‌دهد که موجودی هدست ویژن پرو در اکثر فروشگاه‌های اپل به پایان رسیده و این شرکت توسعه سخت‌افزار آن را تا حد زیادی متوقف کرده است. به نظر می‌رسد اپل تمرکز مهندسان خود را به سمت عینک‌های هوشمند و هوش مصنوعی معطوف کرده است.",
-        "body": "بر اساس گزارش جدید بلومبرگ، هدست واقعیت ترکیبی ویژن پرو اپل که قرار بود جایگزین آینده آیفون باشد، با افت شدید تقاضا روبرو شده و این شرکت به آرامی در حال کنار گذاشتن آن است. بررسی فروشگاه‌های اپل نشان می‌دهد که از میان ۲۶۹ فروشگاه این شرکت در ایالات متحده، تنها سه شعبه امکان ثبت سفارش آنلاین این دستگاه ۳۶۹۹ دلاری را برای تحویل حضوری فراهم کرده‌اند و حتی همین شعب نیز تا ماه فوریه موجودی نخواهند داشت. یکی از کارکنان خرده‌فروشی اپل به این رسانه اعلام کرده که این دستگاه عملاً شبیه به یک محصول مرده به نظر می‌رسد. علاوه بر این، گزارش‌ها حاکی از آن است که اپل توسعه سخت‌افزار جدید برای سری ویژن پرو را تا حد زیادی متوقف کرده و مهندسان خود را به پروژه‌های دیگر نظیر عینک‌های هوشمند و توسعه دستیار سیری منتقل کرده است. در حالی که این هدست‌ها با اقبال کمی روبرو شدند، بازار عینک‌های هوشمند سبک موفق‌تر بوده و تقاضای بالاتری را تجربه می‌کند.",
-        "why_it_matters": "توقف احتمالی توسعه ویژن پرو نشان‌دهنده ناکامی هدست‌های سنگین و گران‌قیمت و چرخش استراتژیک اپل به سمت عینک‌های هوشمند سبک‌تر است.",
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-        "image_prompt": "An editorial close-up photograph of a futuristic mixed-reality headset resting on a minimalist wooden display table inside an empty modern tech retail store, soft ambient lighting, clean reflections on the glass visor, shallow depth of field, photorealistic, 16:9 aspect ratio, no text or logos",
-        "source_image_url": "https://techcrunch.com/wp-content/uploads/2025/10/Apple-Vision-Pro-M5-and-R1-chips-251015_big.jpg.large_2x.jpg?w=1200",
-        "category": "gadgets"
-      },
-      "image_url": "https://techcrunch.com/wp-content/uploads/2025/10/Apple-Vision-Pro-M5-and-R1-chips-251015_big.jpg.large_2x.jpg?w=1200",
-      "preview_sent": true
-    },
     {
       "id": "624cc6e8f0",
       "article": {
@@ -51,6 +36,7 @@
     "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
     "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
     "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
+    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+    "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/"
   ]
 }
