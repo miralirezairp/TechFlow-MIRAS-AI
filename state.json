@@ -1,5 +1,5 @@
 {
-  "update_offset": 344985105,
+  "update_offset": 344985109,
   "processed_callbacks": [
     "289938047962088755",
     "289938050457040148",
@@ -9,25 +9,10 @@
     "289938048265826998",
     "289938047391829246",
     "289938048230219322",
-    "289938049455886145"
+    "289938049455886145",
+    "289938050717959311"
   ],
   "pending_articles": [
-    {
-      "id": "1602d01abd",
-      "article": {
-        "headline": "رشد خیره‌کننده استارتاپ Higgsfield با ابزارهای حرفه‌ای ویدیو هوش مصنوعی",
-        "summary": "استارتاپ تولید ویدیوی هوش مصنوعی Higgsfield با تمرکز بر ابزارهای حرفه‌ای کنترل دوربین و ترکیب مدل‌های مختلف، به درآمد سالانه ۳۳۳ میلیون دلار رسیده است.",
-        "body": "استارتاپ هوش مصنوعی Higgsfield که در زمینه تولید و ویرایش حرفه‌ای ویدیو فعالیت می‌کند، به یکی از سریع‌ترین شرکت‌های در حال رشد در این حوزه تبدیل شده است. این شرکت سه‌ساله که در سانفرانسیسکو و قزاقستان فعالیت دارد، طبق گزارش‌ها در آستانه نهایی کردن دور جدید تامین مالی با ارزش‌گذاری حدود ۱۵ میلیارد دلار قرار دارد. به گفته هم‌بنیان‌گذاران، درآمد سالانه تکرارشونده شرکت طی یک سال از صفر به ۳۳۳ میلیون دلار رسیده است. نقطه عطف این استارتاپ زمانی رقم خورد که با الهام از پیکسار، هنرمندان و مهندسان را در کنار هم قرار داد تا چالش کنترل زاویه دوربین، نورپردازی و تداوم بصری را برطرف کند. پلتفرم Higgsfield با عرضه ابزار DoP و مدل تصویری Soul، روی کاربران تجاری متمرکز شد. اکنون کاربران روزانه بیش از ۸ میلیون تصویر و ویدیو در این سامانه خلق می‌کنند و این پلتفرم علاوه بر فناوری اختصاصی، دسترسی به بیش از ۳۵ مدل خارجی را یکپارچه کرده است.",
-        "why_it_matters": "موفقیت Higgsfield نشان می‌دهد تقاضای تجاری در بازار ویدیوهای هوش مصنوعی از تولیدات تصادفی به سمت ابزارهای دقیق و حرفه‌ای فیلم‌سازی تغییر مسیر داده است.",
-        "source_name": "TechCrunch",
-        "source_url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-        "image_prompt": "A cinematic editorial wide shot of a modern film production studio and AI technology workspace, creative directors and machine learning engineers collaborating in front of large desktop monitors displaying cinematic video editing timelines and 3D camera path controls, soft ambient studio lighting, professional and realistic atmosphere, 16:9 aspect ratio, no text, no logos",
-        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/01/Higgsfield-AI-generated-image-of-woman-with-lightening-eyes.png?resize=1200,760",
-        "category": "ai"
-      },
-      "image_url": "https://techcrunch.com/wp-content/uploads/2026/01/Higgsfield-AI-generated-image-of-woman-with-lightening-eyes.png?resize=1200,760",
-      "preview_sent": true
-    },
     {
       "id": "fee296bf71",
       "article": {
@@ -65,6 +50,7 @@
     "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
     "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
     "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
-    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/"
+    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/"
   ]
 }
