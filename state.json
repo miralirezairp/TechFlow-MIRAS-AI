@@ -29,6 +29,38 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
       "preview_sent": true
+    },
+    {
+      "id": "51ece29d8d",
+      "article": {
+        "headline": "چالش حقوقی دیتاسنتر هوش مصنوعی متا و نیروگاه‌های گازی در لوئیزیانا",
+        "summary": "کمیسیون خدمات عمومی لوئیزیانا طرح ساخت هفت نیروگاه گازی جدید برای تأمین برق دیتاسنتر هوش مصنوعی متا را با وجود مناقشات قانونی و زیست‌محیطی تصویب کرد.",
+        "body": "کمیسیون خدمات عمومی لوئیزیانا (LPSC) طرح شرکت انترجی برای ساخت هفت نیروگاه گازی جدید با هدف تأمین انرژی مرکز داده غول‌پیکر هوش مصنوعی متا در ریچلند پریش را به تصویب رساند. این تصمیم با بحث‌های شدیدی پیرامون انطباق با قانون فدرال BAAJA همراه بود؛ قانونی که با هدف جلوگیری از افزایش قبوض شهروندان، مراکز داده را ملزم می‌کند تا هزینه‌های پروژه‌های انرژی اختصاصی خود را بر عهده بگیرند. متا توافق کرده است هزینه‌های زیرساختی این طرح را در یک قرارداد ۲۰ ساله پوشش دهد و انترجی ادعا می‌کند این معامله میلیاردها دلار صرفه‌جویی برای مشترکان محلی به همراه خواهد داشت. در مقابل، گروه زیست‌محیطی سیرا کلاب این مصوبه را خلاف قانون دانسته و به پتانسیل انتشار سالانه ۱۸ میلیون تن کربن اعتراض کرده است. علاوه بر این، نگرانی‌هایی وجود دارد که پس از پایان دوره ۲۰ ساله یا افزایش هزینه‌ها، بار مالی به مردم منتقل شود. این مجموعه دیتاسنتر در نهایت به برقی معادل چهار برابر اوج مصرف شهر نیواورلئان نیاز خواهد داشت.",
+        "why_it_matters": "تأمین انرژی سرسام‌آور دیتاسنترهای هوش مصنوعی شرکت‌های بزرگ، نحوه تقسیم هزینه‌های انرژی و تعهدات زیست‌محیطی را با چالش‌های حقوقی و مالی جدی روبه‌رو کرده است.",
+        "source_name": "The Verge",
+        "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+        "image_prompt": "Editorial photograph showing a massive high-tech data center compound alongside an industrial natural gas power facility with cooling towers in a flat rural landscape, dramatic evening lighting, photorealistic style, cinematic, 16:9 aspect ratio, no text, no logos",
+        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+        "category": "ai"
+      },
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
+      "preview_sent": false
+    },
+    {
+      "id": "1fd9096066",
+      "article": {
+        "headline": "عرضه پیش‌نمایش محدود مدل هوش مصنوعی بلادرنگ تینکینگ ماشینز",
+        "summary": "استارتاپ تینکینگ ماشینز لب پیش‌نمایش محدودی از مدل هوش مصنوعی چندحالته و بلادرنگ خود به نام Inkling Interaction را برای کاربران آمریکایی منتشر کرد.",
+        "body": "استارتاپ «تینکینگ ماشینز لب» متعلق به میرا موراتی، نسخه پیش‌نمایش عمومی و محدودی از مدل هوش مصنوعی بلادرنگ خود به نام Inkling Interaction را در قالب یک دموی تحت وب عرضه کرد. این مدل با توانایی پردازش هم‌زمان صوت، تصویر و اشتراک‌گذاری نمایشگر، می‌تواند حین گفتگو گوش دهد و پاسخ دهد، در صورت نیاز وارد مکالمه شود و وظایف پیچیده را به عامل‌های پس‌زمینه واگذار کند. مدل جدید اکنون حدود ۴۱۰ میلیارد پارامتر دارد که افزایشی چشمگیر نسبت به نسخه قبلی نشان می‌دهد. طبق معیارهای اعلام‌شده توسط شرکت، این مدل در شاخص تبدیل گفتار به گفتار با امتیاز ۸۶.۹ عملکردی نزدیک به جمینای ۴ لایو گوگل دارد، هرچند سرعت شروع مکالمه آن اندکی پایین‌تر است. این شرکت که گزارش‌ها از تلاش آن برای جذب سرمایه با ارزش‌گذاری ۴۰ میلیارد دلاری حکایت دارند، اعلام کرده دسترسی عمومی برای توسعه‌دهندگان طی ماه‌های آینده فراهم خواهد شد.",
+        "why_it_matters": "توسعه مدل‌های تعاملی بلادرنگ گامی مهم برای جایگزینی رابط‌های متنی سنتی با عامل‌های صوتی و چندحالته هوشمند در صنعت نرم‌افزار است.",
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+        "image_prompt": "Editorial photo of a modern artificial intelligence lab with a clean desk setup, showing a laptop screen with dynamic voice and video waveform interfaces, soft interior lighting, cinematic, photorealistic, 16:9, no text, no logos.",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800",
+        "category": "industry"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800",
+      "preview_sent": false
     }
   ],
   "last_published_urls": [
