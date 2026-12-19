@@ -143,10 +143,16 @@ def poll():
     deadline = time.monotonic() + 260
     print("Telegram listener started; long-polling for up to 260 seconds.")
     while time.monotonic() < deadline:
-        updates = get_updates(token, offset, timeout=40)
+        try:
+            updates = get_updates(token, offset, timeout=35)
+        except Exception as exc:
+            # Temporary Telegram/network failures must not terminate the listener.
+            print(f"Temporary Telegram polling error: {type(exc).__name__}: {exc}", flush=True)
+            time.sleep(3)
+            continue
         if not updates:
             continue
-        print(f"Received {len(updates)} Telegram update(s).")
+        print(f"Received {len(updates)} Telegram update(s).", flush=True)
         for update in updates:
             offset = max(offset, int(update["update_id"]) + 1)
             cb = update.get("callback_query")
