@@ -1,7 +1,7 @@
 import base64, hashlib, json, os, sys, time
 from datetime import datetime, timezone
 import requests
-from techflow.news_engine import select_articles
+from techflow.news_engine import select_articles, select_one_article
 from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates, send_status, delete_webhook
 
 REPO = os.getenv("GITHUB_REPOSITORY", "miralirezairp/TechFlow-MIRAS-AI")
@@ -76,12 +76,19 @@ def daily():
 
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
-    print("Selecting one story from each of three technology categories.")
-    selected = select_articles(excluded)
+    slot_category = os.getenv("NEWS_SLOT_CATEGORY", "").strip()
+    if slot_category:
+        print(f"Scheduled slot: {slot_category}; selecting one high-quality story with category fallback.", flush=True)
+        article = select_one_article(excluded, slot_category)
+        selected = {slot_category: article} if article else {}
+    else:
+        print("Manual run: selecting one story from each of the three technology categories.", flush=True)
+        selected = select_articles(excluded)
+
     if not selected:
         message = (
-            "امروز خبر تازه و واجد شرایطی در منابع RSS پیدا نشد. "
-            "اجرای بعدی دوباره منابع را بررسی می‌کند."
+            "برای این نوبت خبر تازه و واجد شرایطی پیدا نشد. "
+            "در نوبت بعدی منابع دوباره بررسی می‌شوند."
         )
         print(message, flush=True)
         try:
@@ -92,8 +99,7 @@ def daily():
 
     existing_ids = {x.get("id") for x in state["pending_articles"]}
     new_items = []
-    for category in ("ai", "gadgets", "industry"):
-        article = selected.get(category)
+    for article in selected.values():
         if not article:
             continue
         article_id = hashlib.sha1(article["source_url"].encode()).hexdigest()[:10]
