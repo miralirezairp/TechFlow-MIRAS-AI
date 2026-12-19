@@ -173,3 +173,51 @@ def select_articles(excluded_urls=None):
             )
 
     return selected
+
+def select_one_article(excluded_urls=None, preferred_category="ai"):
+    """Select one quality-checked story, preferring the slot category and falling back to other categories."""
+    excluded = set(excluded_urls or [])
+    candidates = [
+        item for item in collect_candidates()
+        if item["url"] not in excluded
+    ]
+    preferred_category = preferred_category if preferred_category in CATEGORIES else "ai"
+    category_order = [preferred_category] + [
+        category for category in CATEGORIES if category != preferred_category
+    ]
+    max_attempts = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "6"))
+
+    for category in category_order:
+        description = CATEGORIES[category]
+        attempts = 0
+        for item in candidates:
+            if item["url"] in excluded:
+                continue
+            if attempts >= max_attempts:
+                break
+            attempts += 1
+            print(
+                f"Checking {category}: {attempts}/{max_attempts} - {item['title'][:100]}",
+                flush=True
+            )
+            try:
+                article = enrich(item, category, description)
+                if article:
+                    print(
+                        f"Selected {category}: {article['headline']}",
+                        flush=True
+                    )
+                    return article
+            except Exception as exc:
+                print(
+                    f"Candidate failed for {category}: {type(exc).__name__}: {exc}",
+                    flush=True
+                )
+        print(
+            f"No suitable {category} story after {attempts} attempts; trying fallback category.",
+            flush=True
+        )
+
+    print("No suitable story found in any category for this slot.", flush=True)
+    return None
+
