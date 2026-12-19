@@ -1,4 +1,4 @@
-import json, requests
+import json, time, requests
 
 API = "https://api.telegram.org/bot{}/{}"
 FALLBACK_CHANNEL = "@aimiraschanneltest"
@@ -116,9 +116,25 @@ def send_status(token, chat_id, message):
     return call(token, "sendMessage", {"chat_id": chat_id, "text": message})
 
 
-def get_updates(token, offset, timeout=40):
-    return call(token, "getUpdates", {
+def get_updates(token, offset, timeout=35):
+    payload = {
         "offset": offset,
         "timeout": timeout,
         "allowed_updates": json.dumps(["callback_query"])
-    })
+    }
+    # Long polling occasionally gets a transient TLS reset or connection drop.
+    # Retry those failures instead of losing the entire approval-listener run.
+    last_error = None
+    for attempt in range(5):
+        try:
+            return call(token, "getUpdates", payload)
+        except requests.RequestException as exc:
+            last_error = exc
+            wait_seconds = min(2 ** attempt, 12)
+            print(
+                f"Telegram getUpdates network error ({attempt + 1}/5): {exc}; "
+                f"retrying in {wait_seconds}s.",
+                flush=True
+            )
+            time.sleep(wait_seconds)
+    raise RuntimeError(f"Telegram getUpdates failed after 5 network retries: {last_error}")
