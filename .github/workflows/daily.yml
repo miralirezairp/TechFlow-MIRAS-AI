@@ -1,7 +1,10 @@
 name: TechFlow daily news
 on:
   schedule:
-    - cron: "30 5 * * *"
+    # GitHub cron uses UTC. Tehran is UTC+03:30.
+    - cron: "30 3 * * *"  # 07:00 Tehran
+    - cron: "30 5 * * *"  # 09:00 Tehran
+    - cron: "30 7 * * *"  # 11:00 Tehran
   workflow_dispatch:
 permissions:
   contents: write
@@ -26,4 +29,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
+          NEWS_SLOT_CATEGORY: ${{ github.event.schedule == '30 3 * * *' && 'ai' || (github.event.schedule == '30 5 * * *' && 'gadgets' || (github.event.schedule == '30 7 * * *' && 'industry' || '')) }}
         run: python main.py daily
