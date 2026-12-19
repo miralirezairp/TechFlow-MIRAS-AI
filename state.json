@@ -61,6 +61,22 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800",
       "preview_sent": true
+    },
+    {
+      "id": "4be900d8df",
+      "article": {
+        "headline": "بحران مدیران امنیت سایبری در پی گسترش حملات خودکار مبتنی بر هوش مصنوعی",
+        "summary": "گسترش ابزارهای هک خودکار و مدل‌های هوش مصنوعی موج بی‌سابقه‌ای از حملات سایبری را رقم زده و مدیران امنیت شرکت‌ها را با فرسودگی شدید مواجه کرده است. مدافعان سایبری هشدار می‌دهند که به دلیل کمبود نیرو و منابع، مقابله با این حملات پرسرعت دشوارتر از گذشته شده است.",
+        "body": "افزایش چشمگیر حملات سایبری مبتنی بر هوش مصنوعی، مدیران ارشد امنیت اطلاعات را با بحران و فرسودگی شغلی شدیدی روبه‌رو کرده است. به گفته این متخصصان، ابزارهای هک خودکار نظیر Artex، Cairn و Sapper که با اتکا به مدل‌های هوش مصنوعی توسعه یافته‌اند، سرعت و حجم حملات را به سطحی بی‌سابقه رسانده‌اند. این ابزارها با فدا کردن پنهان‌کاری به نفع سرعت، به‌سرعت آسیب‌پذیری‌های امنیتی سامانه‌ها را هدف قرار می‌دهند و منجر به اختلال در بانک‌ها، شرکت‌های بیمه و سازمان‌های دولتی شده‌اند. کارشناسان اشاره می‌کنند که پس از عرضه محدود مدل امنیتی Mythos توسط شرکت آنتروپیک برای شناسایی رخنه‌ها، ابزارهای هک متن‌باز متعددی با استفاده از مدل‌های هوش مصنوعی وزن‌باز فراگیر شدند. مدافعان سایبری بر این باورند که انجام حمله با هوش مصنوعی بسیار ساده‌تر از دفاع در برابر آن است. هم‌زمان، اخراج‌های گسترده و کاهش بودجه در کنار تعدیل صدها نیرو در آژانس امنیت سایبری CISA، ظرفیت تیم‌های پاسخ به حادثه را به شدت تحلیل برده و مهار این موج را با دشواری جدی مواجه ساخته است.",
+        "why_it_matters": "دسترسی آزاد به ابزارهای هک مبتنی بر هوش مصنوعی توازن قدرت را به نفع مهاجمان تغییر داده و توان دفاعی سازمان‌ها را به چالش کشیده است.",
+        "source_name": "تک‌کرانچ",
+        "source_url": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/",
+        "image_prompt": "A realistic editorial photograph of an exhausted cybersecurity professional sitting in front of multiple glowing monitors in a dark security operations center at night, screens displaying abstract security telemetry, cinematic moody lighting, no text, no logos, 16:9 aspect ratio.",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
+        "category": "ai"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
+      "preview_sent": false
     }
   ],
   "last_published_urls": [
