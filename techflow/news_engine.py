@@ -6,11 +6,17 @@ from google import genai
 
 ROOT = os.path.dirname(os.path.dirname(__file__))
 
+# Editorial priority: robotics in industry, aerospace, then industrial AI.
+# Broader technology categories are fallbacks only.
 CATEGORIES = {
-    "ai": "هوش مصنوعی؛ مدل‌های زبانی، ابزارهای AI، دستاوردهای پژوهشی و اخبار شرکت‌های هوش مصنوعی",
+    "robotics_industry": "رباتیک و اتوماسیون صنعتی؛ ربات‌های صنعتی و انسان‌نما، ربات‌های لجستیکی، خطوط تولید خودکار، بینایی ماشین و کاربرد عملی ربات‌ها در کارخانه‌ها",
+    "aerospace": "هوافضا و فناوری فضایی؛ هواپیما و هوانوردی پیشرفته، ماهواره‌ها، پرتابگرها، موشک‌های فضایی، اکتشافات فضایی و فناوری‌های فضایی",
+    "industrial_ai": "هوش مصنوعی در صنعت؛ کاربرد AI در کارخانه‌ها، تولید، نگهداری پیش‌بینانه، کنترل کیفیت، زنجیره تأمین، انرژی و زیرساخت صنعتی",
+    "ai": "هوش مصنوعی؛ مدل‌های زبانی، ابزارهای AI و دستاوردهای پژوهشی مهم",
     "gadgets": "گجت و فناوری مصرفی؛ موبایل، لپ‌تاپ، سخت‌افزار، نرم‌افزار و محصولات دیجیتال",
-    "industry": "صنعت و فناوری؛ امنیت سایبری، استارتاپ‌ها، شرکت‌های فناوری، زیرساخت و نوآوری‌های صنعتی"
+    "industry": "فناوری و صنعت؛ امنیت سایبری، استارتاپ‌ها، شرکت‌های فناوری و زیرساخت"
 }
+PRIORITY_CATEGORIES = ("robotics_industry", "aerospace", "industrial_ai")
 
 def collect_candidates():
     cfg_path = os.path.join(ROOT, "feeds.json")
@@ -135,7 +141,8 @@ def select_articles(excluded_urls=None):
     selected = {}
     max_attempts = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "6"))
 
-    for category, description in CATEGORIES.items():
+    for category in PRIORITY_CATEGORIES:
+        description = CATEGORIES[category]
         attempts = 0
 
         for item in candidates:
