@@ -1,5 +1,8 @@
 {
   "feeds": [
+    "https://www.jpl.nasa.gov/feeds/news/",
+    "https://spectrum.ieee.org/rss/blog/automaton/fulltext",
+    "https://spectrum.ieee.org/rss/robotics/fulltext",
     "https://www.theverge.com/rss/index.xml",
     "https://feeds.arstechnica.com/arstechnica/index",
     "https://techcrunch.com/feed/",
