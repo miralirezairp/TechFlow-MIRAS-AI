@@ -29,5 +29,5 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
-          NEWS_SLOT_CATEGORY: ${{ github.event.schedule == '30 3 * * *' && 'ai' || (github.event.schedule == '30 5 * * *' && 'gadgets' || (github.event.schedule == '30 7 * * *' && 'industry' || '')) }}
+          NEWS_SLOT_CATEGORY: ${{ github.event.schedule == '30 3 * * *' && 'robotics_industry' || (github.event.schedule == '30 5 * * *' && 'aerospace' || (github.event.schedule == '30 7 * * *' && 'industrial_ai' || '')) }}
         run: python main.py daily
