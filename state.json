@@ -79,6 +79,22 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
       "preview_sent": true
+    },
+    {
+      "id": "a064e79973",
+      "article": {
+        "headline": "محدودیت‌های جدید آنتروپیک برای تحقیقات هوش مصنوعی با انتقاد روبه‌رو شد",
+        "summary": "سم مک‌کندلیش، هم‌بنیان‌گذار آنتروپیک، اعلام کرد استفاده از مدل‌های بعدی این شرکت برای تحقیقات در زمینه پیش‌آموزش هوش مصنوعی مسدود می‌شود. این تصمیم با انتقاد شدید چهره‌های برجسته فناوری مبنی بر انگیزه‌های ضدرقابتی روبه‌رو شده است.",
+        "body": "سم مک‌کندلیش، از بنیان‌گذاران آنتروپیک، اعلام کرد که در نسخه بعدی مدل اوپوس (Opus)، امکان استفاده از مدل برای تحقیقات در حوزه پیش‌آموزش مسدود خواهد شد. این محدودیت با هدف جلوگیری از پیشرفت بیش از حد توانمندی‌ها و مهار جهش‌های محاسباتی اعمال می‌شود. مک‌کندلیش مدعی است عدم نظارت می‌تواند به ساخت مدل‌های خطرناک، شتاب‌گیری هوش مصنوعی فراتر از کنترل انسان یا پر شدن شکاف فناوری توسط دولت‌هایی نظیر چین منجر شود. وی تأکید کرد که کاربردهای تجاری و پژوهشی مانند مدل‌های مالی مسدود نمی‌شوند و کاربران در صورت نیاز می‌توانند از مدل‌های قدیمی‌تر استفاده کنند. با این حال، این تصمیم با واکنش منفی گسترده‌ای در فضای آنلاین مواجه شده است. تیم سوئینی، مدیرعامل اپیک گیمز، این اقدام را فاقد ارتباط با ایمنی و حرکتی مشابه اپل برای فلج کردن رقبا خواند. دیوید ساکس نیز شرکت را متهم کرد که با بازتعریف رقابت به‌مثابه یک معضل امنیتی، در تلاش برای توجیه رویکرد انحصارطلبانه خود است.",
+        "why_it_matters": "این اقدام مرز مناقشه‌برانگیز میان اقدامات پیشگیرانه ایمنی و تلاش برای سرکوب رقابت در بازار مدل‌های زبانی را برجسته می‌کند.",
+        "source_name": "TechCrunch",
+        "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+        "image_prompt": "An editorial realistic photo of a modern high-tech artificial intelligence research laboratory with sleek server racks and a symbolic digital restriction barrier glowing in soft cool blue, cinematic studio lighting, horizontal 16:9 aspect ratio, no text, no logos.",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1200,800",
+        "category": "ai"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/10/GettyImages-2295579000.jpg?resize=1200,800",
+      "preview_sent": false
     }
   ],
   "last_published_urls": [
