@@ -23,15 +23,32 @@ def delete_webhook(token):
     return call(token, "deleteWebhook", {"drop_pending_updates": "false"})
 
 
+def article_emoji(article):
+    # One restrained, subject-relevant emoji; keep the headline itself clean.
+    category_emojis = {
+        "robotics_industry": "🤖",
+        "aerospace": "🚀",
+        "industrial_ai": "🏭",
+        "ai": "🧠",
+        "gadgets": "💻",
+        "industry": "⚙️"
+    }
+    return category_emojis.get(article.get("category"), "🔹")
+
+
 def send_preview(token, admin, article, image_url=None, article_id=None):
     category_names = {
+        "robotics_industry": "رباتیک و اتوماسیون صنعتی",
+        "aerospace": "هوافضا و فناوری فضایی",
+        "industrial_ai": "هوش مصنوعی در صنعت",
         "ai": "هوش مصنوعی",
         "gadgets": "گجت و فناوری مصرفی",
         "industry": "صنعت و فناوری"
     }
     category = category_names.get(article.get("category"), article.get("category", "تکنولوژی"))
+    emoji = article_emoji(article)
     caption = (
-        f"🗂 حوزه: {category}\n📰 {article['headline']}\n\n"
+        f"🗂 حوزه: {category}\n{emoji} {article['headline']}\n\n"
         f"{article['summary']}\n\nاهمیت خبر: {article['why_it_matters']}\n"
         f"منبع: {article['source_name']}\n{article['source_url']}\n\n"
         "برای انتشار تصمیم بگیر."
@@ -58,8 +75,9 @@ def send_preview(token, admin, article, image_url=None, article_id=None):
 
 
 def publish(token, channel, article, image_url):
+    emoji = article_emoji(article)
     caption = (
-        f"{article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n"
+        f"{emoji} {article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n"
         f"💡 چرا مهم است؟ {article['why_it_matters']}\n\n"
         f"🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n"
         "#تکنولوژی #هوش_مصنوعی"
