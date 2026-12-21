@@ -18,6 +18,35 @@ CATEGORIES = {
 }
 PRIORITY_CATEGORIES = ("robotics_industry", "aerospace", "industrial_ai")
 
+# Cheap RSS-level relevance filters prevent sending unrelated headlines to Gemini.
+RELEVANCE_TERMS = {
+    "robotics_industry": (
+        "robot", "robotics", "humanoid", "cobot", "automation", "automated factory",
+        "industrial arm", "warehouse robot", "manufacturing robot", "machine vision",
+        "factory automation", "autonomous mobile robot", "industrial robotics"
+    ),
+    "aerospace": (
+        "aerospace", "space", "satellite", "spacecraft", "rocket", "launch",
+        "orbit", "orbital", "nasa", "esa ", "spacex", "blue origin", "aircraft",
+        "aviation", "moon mission", "mars mission", "lunar", "jpl"
+    ),
+    "industrial_ai": (
+        "industrial ai", "factory", "manufacturing", "production line",
+        "predictive maintenance", "quality control", "supply chain", "digital twin",
+        "smart factory", "industrial automation", "machine vision", "industrial",
+        "warehouse", "energy grid", "process control"
+    ),
+    "ai": ("artificial intelligence", " ai ", "machine learning", "llm", "generative ai"),
+    "industry": ("industry", "industrial", "manufacturing", "semiconductor", "chip"),
+    "gadgets": ("smartphone", "laptop", "consumer device", "gadget", "hardware")
+}
+
+
+def candidate_matches(item, category):
+    text = " " + (item.get("title", "") + " " + item.get("summary", "")).lower() + " "
+    return any(term in text for term in RELEVANCE_TERMS.get(category, ()))
+
+
 def collect_candidates():
     cfg_path = os.path.join(ROOT, "feeds.json")
     with open(cfg_path, encoding="utf-8") as file:
@@ -182,49 +211,66 @@ def select_articles(excluded_urls=None):
     return selected
 
 def select_one_article(excluded_urls=None, preferred_category="ai"):
-    """Select one quality-checked story, preferring the slot category and falling back to other categories."""
+    """Select one relevant story with strict RSS filtering and a per-slot Gemini budget."""
     excluded = set(excluded_urls or [])
     candidates = [
         item for item in collect_candidates()
         if item["url"] not in excluded
     ]
-    preferred_category = preferred_category if preferred_category in CATEGORIES else "ai"
+    preferred_category = preferred_category if preferred_category in CATEGORIES else "robotics_industry"
     category_order = [preferred_category] + [
-        category for category in CATEGORIES if category != preferred_category
+        category for category in PRIORITY_CATEGORIES if category != preferred_category
+    ] + [
+        category for category in ("ai", "industry", "gadgets")
+        if category != preferred_category
     ]
-    max_attempts = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "6"))
+
+    # Three scheduled slots must stay within the free-tier daily request budget.
+    max_total_attempts = int(os.getenv("TECHFLOW_MAX_TOTAL_ATTEMPTS", "5"))
+    max_per_category = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "2"))
+    total_attempts = 0
+    tried_urls = set()
 
     for category in category_order:
-        description = CATEGORIES[category]
+        relevant = [
+            item for item in candidates
+            if item["url"] not in tried_urls and candidate_matches(item, category)
+        ]
+        if not relevant:
+            print(f"No RSS candidates matched {category}; skipping Gemini for this category.", flush=True)
+            continue
+
         attempts = 0
-        for item in candidates:
-            if item["url"] in excluded:
-                continue
-            if attempts >= max_attempts:
+        for item in relevant:
+            if total_attempts >= max_total_attempts or attempts >= max_per_category:
                 break
+            tried_urls.add(item["url"])
             attempts += 1
+            total_attempts += 1
             print(
-                f"Checking {category}: {attempts}/{max_attempts} - {item['title'][:100]}",
+                f"Checking relevant {category} candidate: {total_attempts}/{max_total_attempts} - {item['title'][:100]}",
                 flush=True
             )
             try:
-                article = enrich(item, category, description)
+                article = enrich(item, category, CATEGORIES[category])
                 if article:
-                    print(
-                        f"Selected {category}: {article['headline']}",
-                        flush=True
-                    )
+                    print(f"Selected {category}: {article['headline']}", flush=True)
                     return article
             except Exception as exc:
+                message = str(exc).lower()
+                if "429" in message or "resource_exhausted" in message or "quota exceeded" in message:
+                    raise RuntimeError(
+                        "GEMINI_QUOTA_EXHAUSTED: سهمیه روزانه Gemini تمام شده است؛ "
+                        "خبرها و دسته‌ها بررسی شدند اما سرویس اجازه تولید متن نداد."
+                    ) from exc
                 print(
                     f"Candidate failed for {category}: {type(exc).__name__}: {exc}",
                     flush=True
                 )
-        print(
-            f"No suitable {category} story after {attempts} attempts; trying fallback category.",
-            flush=True
-        )
 
-    print("No suitable story found in any category for this slot.", flush=True)
+        print(f"No suitable {category} story after {attempts} relevant attempts.", flush=True)
+        if total_attempts >= max_total_attempts:
+            break
+
+    print(f"No suitable story found after {total_attempts} Gemini attempt(s).", flush=True)
     return None
-
