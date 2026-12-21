@@ -77,13 +77,27 @@ def daily():
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
     slot_category = os.getenv("NEWS_SLOT_CATEGORY", "").strip()
-    if slot_category:
-        print(f"Scheduled slot: {slot_category}; selecting one high-quality story with category fallback.", flush=True)
-        article = select_one_article(excluded, slot_category)
-        selected = {slot_category: article} if article else {}
-    else:
-        print("Manual run: selecting one story from each of the three technology categories.", flush=True)
-        selected = select_articles(excluded)
+    try:
+        if slot_category:
+            print(f"Scheduled slot: {slot_category}; strict topic filtering and bounded fallback enabled.", flush=True)
+            article = select_one_article(excluded, slot_category)
+            selected = {article.get("category", slot_category): article} if article else {}
+        else:
+            print("Manual run: selecting one story from each of the three technology categories.", flush=True)
+            selected = select_articles(excluded)
+    except Exception as exc:
+        print(f"News generation stopped: {type(exc).__name__}: {exc}", flush=True)
+        message = (
+            "⚠️ تولید خبر به دلیل محدودیت سرویس هوش مصنوعی متوقف شد. "
+            "این مشکل به معنی نبودن خبر مرتبط نیست. سهمیه Gemini را بررسی کنید."
+            if "GEMINI_QUOTA_EXHAUSTED" in str(exc)
+            else "⚠️ تولید خبر با خطای سرویس هوش مصنوعی متوقف شد. در نوبت بعدی دوباره تلاش می‌کنیم."
+        )
+        try:
+            send_status(os.environ["TELEGRAM_BOT_TOKEN"], os.environ["ADMIN_USER_ID"], message)
+        except Exception as notify_exc:
+            print(f"Could not notify admin: {notify_exc}", flush=True)
+        return
 
     if not selected:
         message = (
