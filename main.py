@@ -226,13 +226,13 @@ def process_callback(state, cb, token, admin, channel):
     answer_callback(token, callback_id, "در حال بررسی درخواست...")
 
     if str(cb.get("from", {}).get("id")) != admin:
-        answer_callback(token, callback_id, "اجازه دسترسی ندارید.")
+        print("Ignored approval callback from a non-admin user.", flush=True)
         return
 
     action, separator, article_id = cb.get("data", "").partition(":")
     item = next((x for x in state["pending_articles"] if x.get("id") == article_id), None)
     if not separator or action not in ("approve", "reject") or not item:
-        answer_callback(token, callback_id, "این خبر دیگر در صف انتظار نیست یا درخواست نامعتبر است.")
+        notify_admin(token, admin, "⚠️ درخواست تأیید نامعتبر بود یا خبر دیگر در صف انتظار نیست.")
         state.setdefault("processed_callbacks", []).append(callback_key)
         return
 
