@@ -95,16 +95,17 @@ def write_file(path, data, message, sha=None):
 
 
 def save_state(state):
-    sha = state.pop("_sha", None)
+    # Preserve the current SHA if a GitHub write fails, allowing safe retries.
+    sha = state.get("_sha")
+    payload_state = {key: value for key, value in state.items() if key != "_sha"}
     result = write_file(
         "state.json",
-        (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode(),
+        (json.dumps(payload_state, ensure_ascii=False, indent=2) + "\\n").encode(),
         "Update TechFlow state",
         sha
     )
     state["_sha"] = result["content"]["sha"]
     return state
-
 
 def notify_admin(token, admin, message):
     try:
