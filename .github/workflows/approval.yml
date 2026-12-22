@@ -1,12 +1,5 @@
 name: TechFlow approval listener
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/approval.yml'
-      - 'main.py'
-      - 'techflow/telegram_bot.py'
-      - 'techflow/news_engine.py'
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
