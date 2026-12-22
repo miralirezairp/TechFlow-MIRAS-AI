@@ -124,10 +124,18 @@ def publish(token, channel, article, image_url):
 
 
 def answer_callback(token, callback_id, message):
-    return call(token, "answerCallbackQuery", {
-        "callback_query_id": callback_id,
-        "text": message
-    })
+    try:
+        return call(token, "answerCallbackQuery", {
+            "callback_query_id": callback_id,
+            "text": message
+        })
+    except Exception as exc:
+        # Telegram callback queries expire quickly. A stale UI acknowledgement
+        # must never block the actual approve/reject action carried by the update.
+        if "query is too old" in str(exc).lower() or "response timeout expired" in str(exc).lower():
+            print(f"Callback acknowledgement expired; processing action anyway: {exc}", flush=True)
+            return None
+        raise
 
 
 def send_status(token, chat_id, message):
