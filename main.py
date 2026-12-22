@@ -100,7 +100,7 @@ def save_state(state):
     payload_state = {key: value for key, value in state.items() if key != "_sha"}
     result = write_file(
         "state.json",
-        (json.dumps(payload_state, ensure_ascii=False, indent=2) + "\\n").encode(),
+        (json.dumps(payload_state, ensure_ascii=False, indent=2) + "\n").encode(),
         "Update TechFlow state",
         sha
     )
