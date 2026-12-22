@@ -48,30 +48,30 @@ def candidate_matches(item, category):
     # being mistaken for an aerospace story).
     patterns = {
         "robotics_industry": (
-            r"\\brobot(?:s|ics|ic)?\\b", r"\\bcobot(?:s)?\\b",
-            r"\\bhumanoid\\b", r"\\bfactory automation\\b",
-            r"\\bindustrial automation\\b", r"\\bmachine vision\\b",
-            r"\\bwarehouse automation\\b"
+            r"\brobot(?:s|ics|ic)?\b", r"\bcobot(?:s)?\b",
+            r"\bhumanoid\b", r"\bfactory automation\b",
+            r"\bindustrial automation\b", r"\bmachine vision\b",
+            r"\bwarehouse automation\b"
         ),
         "aerospace": (
-            r"\\baerospace\\b", r"\\bspacecraft\\b", r"\\bsatellite(?:s)?\\b",
-            r"\\bspace mission\\b", r"\\bspace station\\b", r"\\bspace exploration\\b",
-            r"\\brocket(?:s)?\\b", r"\\borbit(?:al)?\\b", r"\\bNASA\\b",
-            r"\\bESA\\b", r"\\bSpaceX\\b", r"\\bBlue Origin\\b",
-            r"\\baircraft\\b", r"\\baviation\\b", r"\\blunar\\b",
-            r"\\bMars mission\\b", r"\\bJPL\\b"
+            r"\baerospace\b", r"\bspacecraft\b", r"\bsatellite(?:s)?\b",
+            r"\bspace mission\b", r"\bspace station\b", r"\bspace exploration\b",
+            r"\brocket(?:s)?\b", r"\borbit(?:al)?\b", r"\bNASA\b",
+            r"\bESA\b", r"\bSpaceX\b", r"\bBlue Origin\b",
+            r"\baircraft\b", r"\baviation\b", r"\blunar\b",
+            r"\bMars mission\b", r"\bJPL\b"
         ),
         "industrial_ai": (
-            r"\\bindustrial AI\\b", r"\\bfactor(?:y|ies)\\b",
-            r"\\bmanufactur(?:e|ing)\\b", r"\\bproduction line\\b",
-            r"\\bpredictive maintenance\\b", r"\\bquality control\\b",
-            r"\\bsupply chain\\b", r"\\bdigital twin\\b",
-            r"\\bsmart factory\\b", r"\\bprocess control\\b",
-            r"\\bindustrial automation\\b", r"\\bwarehouse robotics\\b"
+            r"\bindustrial AI\b", r"\bfactor(?:y|ies)\b",
+            r"\bmanufactur(?:e|ing)\b", r"\bproduction line\b",
+            r"\bpredictive maintenance\b", r"\bquality control\b",
+            r"\bsupply chain\b", r"\bdigital twin\b",
+            r"\bsmart factory\b", r"\bprocess control\b",
+            r"\bindustrial automation\b", r"\bwarehouse robotics\b"
         ),
-        "ai": (r"\\bartificial intelligence\\b", r"\\bAI\\b", r"\\bmachine learning\\b", r"\\bLLM\\b", r"\\bgenerative AI\\b"),
-        "industry": (r"\\bindustry\\b", r"\\bindustrial\\b", r"\\bmanufacturing\\b", r"\\bsemiconductor\\b", r"\\bchip\\b"),
-        "gadgets": (r"\\bsmartphone\\b", r"\\blaptop\\b", r"\\bconsumer device\\b", r"\\bgadget\\b", r"\\bhardware\\b")
+        "ai": (r"\bartificial intelligence\b", r"\bAI\b", r"\bmachine learning\b", r"\bLLM\b", r"\bgenerative AI\b"),
+        "industry": (r"\bindustry\b", r"\bindustrial\b", r"\bmanufacturing\b", r"\bsemiconductor\b", r"\bchip\b"),
+        "gadgets": (r"\bsmartphone\b", r"\blaptop\b", r"\bconsumer device\b", r"\bgadget\b", r"\bhardware\b")
     }
     return any(re.search(pattern, text, flags=re.I) for pattern in patterns.get(category, ()))
 
