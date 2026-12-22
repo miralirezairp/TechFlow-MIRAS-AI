@@ -137,10 +137,22 @@ why_it_matters یک جمله کوتاه؛ image_prompt توصیف تصویر ا�
 خلاصه RSS: {item['summary']}
 متن استخراج‌شده: {text}"""
 
-    response = client.models.generate_content(
-        model=os.getenv("GEMINI_TEXT_MODEL", "gemini-3.8-flash"),
-        contents=prompt
-    )
+    model = os.getenv("GEMINI_TEXT_MODEL", "gemini-3.8-flash")
+    response = None
+    for attempt in range(2):
+        try:
+            response = client.models.generate_content(
+                model=model,
+                contents=prompt
+            )
+            break
+        except Exception as exc:
+            message = str(exc).lower()
+            transient = "503" in message or "unavailable" in message or "high demand" in message
+            if not transient or attempt == 1:
+                raise
+            print(f"Gemini temporarily unavailable; retrying once ({attempt + 1}/1): {exc}", flush=True)
+            time.sleep(3)
 
     raw = (response.text or "").strip()
     if raw.upper() == "SKIP":
@@ -226,10 +238,11 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
     ]
 
     # Three scheduled slots must stay within the free-tier daily request budget.
-    max_total_attempts = int(os.getenv("TECHFLOW_MAX_TOTAL_ATTEMPTS", "5"))
+    max_total_attempts = int(os.getenv("TECHFLOW_MAX_TOTAL_ATTEMPTS", "3"))
     max_per_category = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "2"))
     total_attempts = 0
     tried_urls = set()
+    service_failures = 0
 
     for category in category_order:
         relevant = [
@@ -263,6 +276,8 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
                         "GEMINI_QUOTA_EXHAUSTED: سهمیه روزانه Gemini تمام شده است؛ "
                         "خبرها و دسته‌ها بررسی شدند اما سرویس اجازه تولید متن نداد."
                     ) from exc
+                if "503" in message or "unavailable" in message or "high demand" in message:
+                    service_failures += 1
                 print(
                     f"Candidate failed for {category}: {type(exc).__name__}: {exc}",
                     flush=True
@@ -273,4 +288,9 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
             break
 
     print(f"No suitable story found after {total_attempts} Gemini attempt(s).", flush=True)
+    if total_attempts and service_failures == total_attempts:
+        raise RuntimeError(
+            "GEMINI_TEMPORARY_UNAVAILABLE: سرویس Gemini در تمام تلاش‌ها خطای موقت 503 برگرداند؛ "
+            "این وضعیت به معنی نبودن خبر مرتبط نیست."
+        )
     return None
