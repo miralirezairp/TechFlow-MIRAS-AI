@@ -43,8 +43,37 @@ RELEVANCE_TERMS = {
 
 
 def candidate_matches(item, category):
-    text = " " + (item.get("title", "") + " " + item.get("summary", "")).lower() + " "
-    return any(term in text for term in RELEVANCE_TERMS.get(category, ()))
+    text = (item.get("title", "") + " " + item.get("summary", "")).lower()
+    # Avoid broad substring matches (for example, "launch" in a software release
+    # being mistaken for an aerospace story).
+    patterns = {
+        "robotics_industry": (
+            r"\\brobot(?:s|ics|ic)?\\b", r"\\bcobot(?:s)?\\b",
+            r"\\bhumanoid\\b", r"\\bfactory automation\\b",
+            r"\\bindustrial automation\\b", r"\\bmachine vision\\b",
+            r"\\bwarehouse automation\\b"
+        ),
+        "aerospace": (
+            r"\\baerospace\\b", r"\\bspacecraft\\b", r"\\bsatellite(?:s)?\\b",
+            r"\\bspace mission\\b", r"\\bspace station\\b", r"\\bspace exploration\\b",
+            r"\\brocket(?:s)?\\b", r"\\borbit(?:al)?\\b", r"\\bNASA\\b",
+            r"\\bESA\\b", r"\\bSpaceX\\b", r"\\bBlue Origin\\b",
+            r"\\baircraft\\b", r"\\baviation\\b", r"\\blunar\\b",
+            r"\\bMars mission\\b", r"\\bJPL\\b"
+        ),
+        "industrial_ai": (
+            r"\\bindustrial AI\\b", r"\\bfactor(?:y|ies)\\b",
+            r"\\bmanufactur(?:e|ing)\\b", r"\\bproduction line\\b",
+            r"\\bpredictive maintenance\\b", r"\\bquality control\\b",
+            r"\\bsupply chain\\b", r"\\bdigital twin\\b",
+            r"\\bsmart factory\\b", r"\\bprocess control\\b",
+            r"\\bindustrial automation\\b", r"\\bwarehouse robotics\\b"
+        ),
+        "ai": (r"\\bartificial intelligence\\b", r"\\bAI\\b", r"\\bmachine learning\\b", r"\\bLLM\\b", r"\\bgenerative AI\\b"),
+        "industry": (r"\\bindustry\\b", r"\\bindustrial\\b", r"\\bmanufacturing\\b", r"\\bsemiconductor\\b", r"\\bchip\\b"),
+        "gadgets": (r"\\bsmartphone\\b", r"\\blaptop\\b", r"\\bconsumer device\\b", r"\\bgadget\\b", r"\\bhardware\\b")
+    }
+    return any(re.search(pattern, text, flags=re.I) for pattern in patterns.get(category, ()))
 
 
 def collect_candidates():
@@ -166,8 +195,12 @@ why_it_matters یک جمله کوتاه؛ image_prompt توصیف تصویر ا�
         "source_name", "source_url", "image_prompt"
     ]
     if not all(article.get(key) for key in keys):
+        print(f"Model returned an incomplete article for {item['url']}; skipping.", flush=True)
         return None
 
+    # The source identity must come from the RSS record, never from generated text.
+    article["source_url"] = item["url"]
+    article["source_name"] = item.get("source") or item["url"].split("/")[2]
     article["source_image_url"] = image_url
     article["category"] = category
     return article
@@ -187,7 +220,7 @@ def select_articles(excluded_urls=None):
         attempts = 0
 
         for item in candidates:
-            if item["url"] in excluded:
+            if item["url"] in excluded or not candidate_matches(item, category):
                 continue
             if attempts >= max_attempts:
                 break
@@ -288,9 +321,9 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
             break
 
     print(f"No suitable story found after {total_attempts} Gemini attempt(s).", flush=True)
-    if total_attempts and service_failures == total_attempts:
+    if service_failures:
         raise RuntimeError(
-            "GEMINI_TEMPORARY_UNAVAILABLE: سرویس Gemini در تمام تلاش‌ها خطای موقت 503 برگرداند؛ "
-            "این وضعیت به معنی نبودن خبر مرتبط نیست."
+            "GEMINI_TEMPORARY_UNAVAILABLE: بخشی از ارزیابی خبرها به دلیل خطای موقت Gemini کامل نشد؛ "
+            "نتیجه این نوبت را نمی‌توان «نبود خبر مرتبط» دانست."
         )
     return None
