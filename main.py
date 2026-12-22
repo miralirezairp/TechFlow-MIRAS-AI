@@ -2,61 +2,139 @@ import base64, hashlib, json, os, sys, time
 from datetime import datetime, timezone
 import requests
 from techflow.news_engine import select_articles, select_one_article
-from techflow.telegram_bot import send_preview, publish, answer_callback, get_updates, send_status, delete_webhook
+from techflow.telegram_bot import (
+    send_preview, publish, answer_callback, get_updates,
+    send_status, delete_webhook
+)
 
 REPO = os.getenv("GITHUB_REPOSITORY", "miralirezairp/TechFlow-MIRAS-AI")
 BRANCH = os.getenv("GITHUB_REF_NAME", "main")
+REQUIRED_ARTICLE_FIELDS = (
+    "headline", "summary", "body", "why_it_matters", "source_name", "source_url"
+)
+
 
 def gh(method, path, payload=None):
-    headers = {"Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "Accept": "application/vnd.github+json"}
-    r = requests.request(method, f"https://api.github.com/repos/{REPO}/contents/{path}", headers=headers, json=payload, timeout=30)
-    if r.status_code == 404:
+    headers = {
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+        "Accept": "application/vnd.github+json"
+    }
+    response = requests.request(
+        method,
+        f"https://api.github.com/repos/{REPO}/contents/{path}",
+        headers=headers,
+        json=payload,
+        timeout=30
+    )
+    if response.status_code == 404:
         return None
-    r.raise_for_status()
-    return r.json()
+    response.raise_for_status()
+    return response.json()
+
 
 def read_state():
     result = gh("GET", "state.json")
     if not result:
-        return {"pending_articles": [], "last_published_urls": [], "update_offset": 0, "processed_callbacks": []}
+        return {
+            "pending_articles": [],
+            "last_published_urls": [],
+            "update_offset": 0,
+            "processed_callbacks": [],
+            "schema_version": 2
+        }
+
     state = json.loads(base64.b64decode(result["content"]).decode())
     state["_sha"] = result["sha"]
     state.setdefault("pending_articles", [])
     state.setdefault("last_published_urls", [])
+    state.setdefault("processed_callbacks", [])
+    state.setdefault("update_offset", 0)
+    state.setdefault("schema_version", 2)
+
     old_published = state.pop("last_published_url", None)
     if old_published and old_published not in state["last_published_urls"]:
         state["last_published_urls"].append(old_published)
-    state.setdefault("processed_callbacks", [])
-    # Remove damaged legacy drafts containing literal placeholder text from prior manual edits.
-    required_fields = ("headline", "summary", "body", "why_it_matters", "source_name", "source_url")
-    state["pending_articles"] = [
-        item for item in state["pending_articles"]
-        if isinstance(item.get("article"), dict)
-        and all(item["article"].get(key) and item["article"].get(key) != "..." for key in required_fields)
-    ]
-    # Migrate the previous single-pending format without losing the outstanding item.
+
+    # Keep valid legacy items; add explicit delivery state without discarding drafts.
+    valid = []
+    for item in state["pending_articles"]:
+        article = item.get("article") if isinstance(item, dict) else None
+        if not isinstance(article, dict):
+            continue
+        if not all(article.get(key) and article.get(key) != "..." for key in REQUIRED_ARTICLE_FIELDS):
+            continue
+        item.setdefault("status", "pending")
+        item.setdefault("preview_sent", False)
+        valid.append(item)
+    state["pending_articles"] = valid
+
     legacy = state.pop("pending", None)
-    if legacy and not any(x.get("article", {}).get("source_url") == legacy.get("source_url") for x in state["pending_articles"]):
-        legacy_id = hashlib.sha1(legacy.get("source_url", "legacy").encode()).hexdigest()[:10]
-        state["pending_articles"].append({
-            "id": legacy_id,
-            "article": legacy,
-            "image_url": state.pop("pending_image_url", None) or legacy.get("source_image_url"),
-            "preview_sent": False
-        })
+    if legacy and isinstance(legacy, dict):
+        if not any(x.get("article", {}).get("source_url") == legacy.get("source_url")
+                   for x in state["pending_articles"]):
+            legacy_id = hashlib.sha1(legacy.get("source_url", "legacy").encode()).hexdigest()[:10]
+            state["pending_articles"].append({
+                "id": legacy_id,
+                "article": legacy,
+                "image_url": state.pop("pending_image_url", None) or legacy.get("source_image_url"),
+                "preview_sent": False,
+                "status": "pending"
+            })
     return state
 
+
 def write_file(path, data, message, sha=None):
-    payload = {"message": message, "content": base64.b64encode(data).decode(), "branch": BRANCH}
+    payload = {
+        "message": message,
+        "content": base64.b64encode(data).decode(),
+        "branch": BRANCH
+    }
     if sha:
         payload["sha"] = sha
     return gh("PUT", path, payload)
 
+
 def save_state(state):
     sha = state.pop("_sha", None)
-    result = write_file("state.json", (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode(), "Update TechFlow state", sha)
+    result = write_file(
+        "state.json",
+        (json.dumps(state, ensure_ascii=False, indent=2) + "\n").encode(),
+        "Update TechFlow state",
+        sha
+    )
     state["_sha"] = result["content"]["sha"]
     return state
+
+
+def notify_admin(token, admin, message):
+    try:
+        send_status(token, admin, message)
+    except Exception as exc:
+        print(f"Admin notification failed: {type(exc).__name__}: {exc}", flush=True)
+
+
+def deliver_pending_previews(state, token, admin):
+    """Retry previews that were saved but not successfully delivered."""
+    changed = False
+    for item in state["pending_articles"]:
+        if item.get("preview_sent") or item.get("status") != "pending":
+            continue
+        try:
+            result = send_preview(
+                token, admin, item["article"], item.get("image_url"), item["id"]
+            )
+            item["preview_sent"] = True
+            if isinstance(result, dict):
+                item["preview_message_id"] = result.get("message_id")
+            item["preview_sent_at"] = datetime.now(timezone.utc).isoformat()
+            save_state(state)
+            changed = True
+            print(f"Preview delivered: {item['id']}", flush=True)
+        except Exception as exc:
+            print(f"Preview delivery still failing for {item['id']}: {exc}", flush=True)
+    if changed:
+        print("Pending preview delivery state saved.", flush=True)
+
 
 def daily():
     required = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID", "GITHUB_TOKEN")
@@ -64,51 +142,44 @@ def daily():
     if missing:
         raise RuntimeError("Missing GitHub Actions secrets: " + ", ".join(missing))
 
+    token = os.environ["TELEGRAM_BOT_TOKEN"]
+    admin = os.environ["ADMIN_USER_ID"]
     state = read_state()
-    try:
-        send_status(
-            os.environ["TELEGRAM_BOT_TOKEN"],
-            os.environ["ADMIN_USER_ID"],
-            "⏳ تولید خبرهای جدید TechFlow شروع شد؛ منابع در حال بررسی هستند."
-        )
-    except Exception as exc:
-        print(f"Could not send start notification: {exc}", flush=True)
+
+    # Prevent unbounded backlog and avoid producing stories while the editor queue is full.
+    max_pending = int(os.getenv("TECHFLOW_MAX_PENDING_ARTICLES", "8"))
+    active_pending = [x for x in state["pending_articles"] if x.get("status") in ("pending", "publishing", "publish_uncertain")]
+    if len(active_pending) >= max_pending:
+        notify_admin(token, admin, f"⚠️ صف تأیید TechFlow پر است ({len(active_pending)} خبر). ابتدا خبرهای قبلی را تعیین تکلیف کنید.")
+        print("Generation skipped: approval queue is full.", flush=True)
+        return
+
+    notify_admin(token, admin, "⏳ تولید خبر جدید TechFlow شروع شد؛ منابع در حال بررسی هستند.")
 
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
     slot_category = os.getenv("NEWS_SLOT_CATEGORY", "").strip()
+
     try:
         if slot_category:
-            print(f"Scheduled slot: {slot_category}; strict topic filtering and bounded fallback enabled.", flush=True)
+            print(f"Scheduled slot: {slot_category}", flush=True)
             article = select_one_article(excluded, slot_category)
             selected = {article.get("category", slot_category): article} if article else {}
         else:
-            print("Manual run: selecting one story from each of the three technology categories.", flush=True)
+            print("Manual run: selecting one story from each priority category.", flush=True)
             selected = select_articles(excluded)
     except Exception as exc:
-        print(f"News generation stopped: {type(exc).__name__}: {exc}", flush=True)
+        print(f"News generation failed: {type(exc).__name__}: {exc}", flush=True)
         message = (
-            "⚠️ تولید خبر به دلیل محدودیت سرویس هوش مصنوعی متوقف شد. "
-            "این مشکل به معنی نبودن خبر مرتبط نیست. سهمیه Gemini را بررسی کنید."
+            "⚠️ سهمیه Gemini تمام شده است؛ تولید خبر انجام نشد."
             if "GEMINI_QUOTA_EXHAUSTED" in str(exc)
-            else "⚠️ تولید خبر با خطای سرویس هوش مصنوعی متوقف شد. در نوبت بعدی دوباره تلاش می‌کنیم."
+            else "⚠️ سرویس تولید خبر موقتاً خطا داد؛ خبر به‌عنوان «فاقد خبر مرتبط» ثبت نشد و اجرای بعدی دوباره تلاش می‌کند."
         )
-        try:
-            send_status(os.environ["TELEGRAM_BOT_TOKEN"], os.environ["ADMIN_USER_ID"], message)
-        except Exception as notify_exc:
-            print(f"Could not notify admin: {notify_exc}", flush=True)
-        return
+        notify_admin(token, admin, message)
+        raise
 
     if not selected:
-        message = (
-            "برای این نوبت خبر تازه و واجد شرایطی پیدا نشد. "
-            "در نوبت بعدی منابع دوباره بررسی می‌شوند."
-        )
-        print(message, flush=True)
-        try:
-            send_status(os.environ["TELEGRAM_BOT_TOKEN"], os.environ["ADMIN_USER_ID"], message)
-        except Exception as exc:
-            print(f"Could not notify admin: {exc}", flush=True)
+        notify_admin(token, admin, "ℹ️ در این نوبت خبر واجد شرایطی پیدا نشد. در نوبت بعدی دوباره بررسی می‌کنیم.")
         return
 
     existing_ids = {x.get("id") for x in state["pending_articles"]}
@@ -116,107 +187,160 @@ def daily():
     for article in selected.values():
         if not article:
             continue
-        article_id = hashlib.sha1(article["source_url"].encode()).hexdigest()[:10]
-        if article_id in existing_ids:
+        source_url = article.get("source_url")
+        if not source_url:
+            print("Rejected generated article without a source URL.", flush=True)
+            continue
+        article_id = hashlib.sha1(source_url.encode()).hexdigest()[:10]
+        if article_id in existing_ids or source_url in excluded:
             continue
         new_items.append({
             "id": article_id,
             "article": article,
             "image_url": article.get("source_image_url") or None,
-            "preview_sent": False
+            "preview_sent": False,
+            "status": "pending",
+            "created_at": datetime.now(timezone.utc).isoformat()
         })
+
     if not new_items:
-        print("No new articles to add to the approval queue.")
+        print("No unique articles to add to the approval queue.", flush=True)
         return
 
     state["pending_articles"].extend(new_items)
-    save_state(state)
-    token = os.environ["TELEGRAM_BOT_TOKEN"]
-    admin = os.environ["ADMIN_USER_ID"]
-    sent = 0
-    for item in new_items:
-        try:
-            send_preview(token, admin, item["article"], item["image_url"], item["id"])
-            item["preview_sent"] = True
-            sent += 1
+    save_state(state)  # Persist the draft before sending its Telegram preview.
+    deliver_pending_previews(state, token, admin)
+    print(f"Queued {len(new_items)} article(s).", flush=True)
+
+
+def process_callback(state, cb, token, admin, channel):
+    callback_id = cb["id"]
+    callback_key = str(callback_id)
+
+    if callback_key in state.get("processed_callbacks", []):
+        answer_callback(token, callback_id, "این درخواست قبلاً پردازش شده است.")
+        return
+
+    # Acknowledge the Telegram spinner first. Expired acknowledgements are non-fatal.
+    answer_callback(token, callback_id, "در حال بررسی درخواست...")
+
+    if str(cb.get("from", {}).get("id")) != admin:
+        answer_callback(token, callback_id, "اجازه دسترسی ندارید.")
+        return
+
+    action, separator, article_id = cb.get("data", "").partition(":")
+    item = next((x for x in state["pending_articles"] if x.get("id") == article_id), None)
+    if not separator or action not in ("approve", "reject") or not item:
+        answer_callback(token, callback_id, "این خبر دیگر در صف انتظار نیست یا درخواست نامعتبر است.")
+        state.setdefault("processed_callbacks", []).append(callback_key)
+        return
+
+    if action == "reject":
+        state["pending_articles"] = [
+            x for x in state["pending_articles"] if x.get("id") != article_id
+        ]
+        notify_admin(token, admin, f"خبر رد شد:\n{item['article']['headline']}")
+    else:
+        status = item.get("status", "pending")
+        if status in ("publishing", "publish_uncertain"):
+            notify_admin(
+                token, admin,
+                f"⚠️ وضعیت انتشار این خبر قطعی نیست و برای جلوگیری از انتشار تکراری دوباره ارسال نشد:\n{item['article']['headline']}\nکانال را بررسی کنید."
+            )
+        elif status == "published":
+            notify_admin(token, admin, "این خبر قبلاً منتشر شده است.")
+        else:
+            # Claim the item durably before calling Telegram. If the runner dies mid-send,
+            # the next run will require manual reconciliation rather than duplicate posting.
+            item["status"] = "publishing"
+            item["publish_started_at"] = datetime.now(timezone.utc).isoformat()
             save_state(state)
-            print(f"Preview sent: {item['article']['headline']}")
-        except Exception as exc:
-            print(f"Preview delivery failed for {item['id']}: {exc}")
-    print(f"Sent {sent} of {len(new_items)} news previews.")
+            try:
+                result = publish(token, channel, item["article"], item.get("image_url"))
+                item["status"] = "published"
+                item["telegram_message_id"] = result.get("message_id") if isinstance(result, dict) else None
+                item["published_at"] = datetime.now(timezone.utc).isoformat()
+                url = item["article"]["source_url"]
+                state.setdefault("last_published_urls", [])
+                if url not in state["last_published_urls"]:
+                    state["last_published_urls"].append(url)
+                state["last_published_urls"] = state["last_published_urls"][-500:]
+                state["pending_articles"] = [
+                    x for x in state["pending_articles"] if x.get("id") != article_id
+                ]
+                save_state(state)
+                notify_admin(token, admin, f"✅ خبر با موفقیت در کانال منتشر شد:\n{item['article']['headline']}")
+                print(f"Published: {item['article']['headline']}", flush=True)
+            except requests.RequestException as exc:
+                # A network timeout may happen after Telegram accepted the message.
+                item["status"] = "publish_uncertain"
+                item["publish_error"] = str(exc)[:500]
+                save_state(state)
+                notify_admin(token, admin, f"⚠️ نتیجه ارسال به تلگرام نامشخص است؛ برای جلوگیری از انتشار تکراری، ارسال مجدد متوقف شد. کانال را بررسی کنید.\n{item['article']['headline']}")
+            except Exception as exc:
+                # Telegram API rejection is explicit: keep the item retryable.
+                item["status"] = "pending"
+                item["publish_error"] = str(exc)[:500]
+                save_state(state)
+                notify_admin(token, admin, f"❌ تلگرام انتشار را نپذیرفت؛ خبر در صف باقی ماند و قابل تلاش مجدد است.\nخطا: {str(exc)[:350]}")
+
+    state.setdefault("processed_callbacks", []).append(callback_key)
+    state["processed_callbacks"] = state["processed_callbacks"][-500:]
+    save_state(state)
+
 
 def poll():
     token = os.environ["TELEGRAM_BOT_TOKEN"]
     admin = str(os.environ["ADMIN_USER_ID"])
-    channel = os.environ["TELEGRAM_CHANNEL_ID"]
-    # Telegram rejects getUpdates while a webhook is configured. Disable the old webhook first.
+    channel = os.getenv("TELEGRAM_CHANNEL_ID", "@aimiraschanneltest")
+
     delete_webhook(token)
-    print("Telegram webhook removed; polling mode is active.", flush=True)
+    print("Telegram polling mode active.", flush=True)
     state = read_state()
+
+    # Recover interrupted publishing claims conservatively; never auto-send twice.
+    recovered = False
+    for item in state["pending_articles"]:
+        if item.get("status") == "publishing":
+            item["status"] = "publish_uncertain"
+            item["publish_error"] = "Runner stopped after publish claim; channel reconciliation required."
+            recovered = True
+            notify_admin(
+                token, admin,
+                f"⚠️ اجرای قبلی هنگام انتشار متوقف شده؛ برای جلوگیری از ارسال تکراری کانال را بررسی کن:\n{item['article']['headline']}"
+            )
+    if recovered:
+        save_state(state)
+
+    deliver_pending_previews(state, token, admin)
+
     offset = int(state.get("update_offset", 0))
-    deadline = time.monotonic() + 260
-    print("Telegram listener started; long-polling for up to 260 seconds.")
+    deadline = time.monotonic() + int(os.getenv("TECHFLOW_POLL_SECONDS", "260"))
+    print("Telegram listener started.", flush=True)
+
     while time.monotonic() < deadline:
         try:
             updates = get_updates(token, offset, timeout=35)
         except Exception as exc:
-            # Temporary Telegram/network failures must not terminate the listener.
             print(f"Temporary Telegram polling error: {type(exc).__name__}: {exc}", flush=True)
             time.sleep(3)
             continue
-        if not updates:
-            continue
-        print(f"Received {len(updates)} Telegram update(s).", flush=True)
-        for update in updates:
-            offset = max(offset, int(update["update_id"]) + 1)
+
+        for update in updates or []:
+            update_id = int(update["update_id"])
             cb = update.get("callback_query")
-            if not cb:
-                continue
-            cid = cb["id"]
-            if cid in state.get("processed_callbacks", []):
-                answer_callback(token, cid, "این درخواست قبلاً پردازش شده است.")
-                state["update_offset"] = offset
-                save_state(state)
-                continue
-            if str(cb.get("from", {}).get("id")) != admin:
-                answer_callback(token, cid, "اجازه دسترسی ندارید.")
-            else:
-                action, sep, article_id = cb.get("data", "").partition(":")
-                item = next((x for x in state["pending_articles"] if x.get("id") == article_id), None)
-                if not sep or action not in ("approve", "reject"):
-                    answer_callback(token, cid, "درخواست نامعتبر است.")
-                elif not item:
-                    answer_callback(token, cid, "این خبر دیگر در صف انتظار نیست.")
-                elif action == "approve":
-                    answer_callback(token, cid, "در حال انتشار خبر...")
-                    try:
-                        publish(token, channel, item["article"], item.get("image_url"))
-                        state.setdefault("last_published_urls", []).append(item["article"]["source_url"])
-                        state["last_published_urls"] = state["last_published_urls"][-300:]
-                        state["pending_articles"] = [x for x in state["pending_articles"] if x.get("id") != article_id]
-                        try:
-                            send_status(token, admin, f"✅ خبر منتشر شد:\n{item['article']['headline']}")
-                        except Exception as notify_exc:
-                            print("Admin success notification failed:", repr(notify_exc))
-                        print(f"Published: {item['article']['headline']}")
-                    except Exception as exc:
-                        print("Publish failed:", repr(exc))
-                        try:
-                            send_status(token, admin, f"❌ انتشار ناموفق بود. خبر همچنان در صف انتظار است.\nخطا: {str(exc)[:500]}")
-                        except Exception as notify_exc:
-                            print("Admin error notification failed:", repr(notify_exc))
-                else:
-                    answer_callback(token, cid, "خبر رد شد.")
-                    state["pending_articles"] = [x for x in state["pending_articles"] if x.get("id") != article_id]
-                    try:
-                        send_status(token, admin, f"خبر رد شد:\n{item['article']['headline']}")
-                    except Exception as notify_exc:
-                        print("Admin rejection notification failed:", repr(notify_exc))
+            if cb:
+                try:
+                    process_callback(state, cb, token, admin, channel)
+                except Exception as exc:
+                    print(f"Callback processing failed: {type(exc).__name__}: {exc}", flush=True)
+                    notify_admin(token, admin, f"⚠️ پردازش درخواست تأیید با خطا روبه‌رو شد؛ سیستم در اجرای بعدی دوباره بررسی می‌کند.\n{str(exc)[:300]}")
+            offset = max(offset, update_id + 1)
             state["update_offset"] = offset
-            state.setdefault("processed_callbacks", []).append(cid)
-            state["processed_callbacks"] = state["processed_callbacks"][-200:]
             save_state(state)
-    print("Telegram listener window finished.")
+
+    print("Telegram listener window finished.", flush=True)
+
 
 if __name__ == "__main__":
     if len(sys.argv) != 2 or sys.argv[1] not in ("daily", "poll"):
