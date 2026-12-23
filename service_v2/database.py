@@ -59,6 +59,6 @@ def import_legacy_state(path="state.json"):
                 image_url=item.get("image_url"), status=status,
                 preview_message_id=(item.get("preview_message_id") if item.get("preview_sent") else None)))
             imported += 1
-        session.merge(Setting(key="legacy_update_offset", value=str(raw.get("update_offset", 0))))
+        session.merge(Setting(key="telegram_offset", value=str(raw.get("update_offset", 0))))
         session.merge(Setting(key="legacy_processed_callbacks", value=json.dumps(raw.get("processed_callbacks", []))))
     return imported
