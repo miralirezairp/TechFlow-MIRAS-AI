@@ -1,5 +1,5 @@
 import json, os, time, requests
-from techflow.telegram_bot import call, send_preview, publish, send_status, answer_callback
+from techflow.telegram_bot import call, send_preview, publish, send_status, answer_callback, get_updates, delete_webhook
 
 TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 ADMIN = str(os.environ["ADMIN_USER_ID"])
