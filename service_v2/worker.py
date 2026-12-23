@@ -3,7 +3,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
-from .database import init_db, SessionLocal, Article, ProcessedUpdate
+from .database import init_db, SessionLocal, Article, Setting
 from .engine import generate_for_slot
 from .telegram import TOKEN, ADMIN, updates, preview, publish_article
 from techflow.telegram_bot import send_status, answer_callback
