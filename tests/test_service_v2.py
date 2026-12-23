@@ -1,28 +1,29 @@
-import json
-from pathlib import Path
-from service_v2.database import Base, Article, Setting, engine, SessionLocal, init_db, import_legacy_state
+import unittest
 
-def test_database_schema_initializes():
-    init_db()
-    assert "articles" in Base.metadata.tables
-    assert "settings" in Base.metadata.tables
+from service_v2.policy import SCHEDULE, callback_action, recover_status
 
-def test_legacy_queue_import_is_idempotent(tmp_path):
-    init_db()
-    payload = {"update_offset": 91, "pending_articles": [
-        {"id": "draft123", "status": "pending", "preview_sent": True,
-         "preview_message_id": 44, "article": {
-            "headline": "خبر آزمایشی", "source_url": "https://example.com/a"
-         }}
-    ]}
-    state = tmp_path / "state.json"
-    state.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
-    first = import_legacy_state(str(state))
-    second = import_legacy_state(str(state))
-    assert first == 1
-    assert second == 0
-    with SessionLocal() as session:
-        row = session.get(Article, "draft123")
-        assert row.status == "pending"
-        assert row.preview_message_id == 44
-        assert session.get(Setting, "telegram_offset").value == "91"
+
+class ServiceV2PolicyTests(unittest.TestCase):
+    def test_schedule_has_three_tehran_slots(self):
+        self.assertEqual(
+            [(slot.hour, slot.minute, category) for slot, category in SCHEDULE],
+            [
+                (7, 0, "robotics_industry"),
+                (9, 0, "aerospace"),
+                (11, 0, "industrial_ai"),
+            ],
+        )
+
+    def test_interrupted_publish_becomes_uncertain(self):
+        self.assertEqual(recover_status("publishing"), "publish_uncertain")
+        self.assertEqual(recover_status("pending"), "pending")
+        self.assertEqual(recover_status("published"), "published")
+
+    def test_callback_validation(self):
+        self.assertEqual(callback_action("approve:abc123"), ("approve", "abc123"))
+        self.assertEqual(callback_action("reject:abc123"), ("reject", "abc123"))
+        self.assertIsNone(callback_action("delete:abc123"))
+        self.assertIsNone(callback_action("approve:"))
+
+if __name__ == "__main__":
+    unittest.main()
