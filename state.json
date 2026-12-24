@@ -141,6 +141,24 @@
       "created_at": "2026-12-23T06:20:43.806953+00:00",
       "preview_message_id": 55,
       "preview_sent_at": "2026-12-23T06:20:45.414405+00:00"
+    },
+    {
+      "id": "c777b28070",
+      "article": {
+        "headline": "اسپیس‌ایکس دلیل محدودسازی سرعت استارلینک در اوکراین را اعلام کرد",
+        "summary": "اسپیس‌ایکس تأیید کرد به دلیل استفاده غیرمجاز اوکراین از اینترنت ماهواره‌ای در عملیات پهپادی، سرعت پایانه‌های متحرک استارلینک را به ۸۰ مایل بر ساعت محدود کرده بود.",
+        "body": "اسپیس‌ایکس اعلام کرد در ماه اکتبر برای جلوگیری از سوءاستفاده‌های نظامی در جنگ پهپادی، سرعت اینترنت ماهواره‌ای استارلینک را در اوکراین محدود کرده بود. این شرکت توضیح داد که شبکه تجاری استارلینک از شبکه داده‌های فضایی دولتی مبتنی بر ماهواره‌های استارشیلد مجزا است، اما بر اساس قراردادی با نیروی هوایی آمریکا، دسترسی ۳۵۰۰ خط را برای مصارف زمینی و دریایی اوکراین فعال کرده بود که شامل پلتفرم‌های هوایی نمی‌شد. به گفته اسپیس‌ایکس، پس از شناسایی استفاده گسترده از این خطوط و پایانه‌های تجاری استارلینک مینی روی پهپادها، سرعت ارتباطات متحرک به ۸۰ مایل بر ساعت محدود شد. هرچند این شرکت بعداً برای محافظت از غیرنظامیان این محدودیت سرعت را روی خطوط اوکراین برداشت، اما محدودیت‌ها در مناطق تحت کنترل روسیه برای جلوگیری از عملیات پهپادی تهاجمی همچنان پابرجاست. در مقابل، سفارت اوکراین اعلام کرده اخطار قبلی دریافت نکرده بود و پلتفرم‌های کم‌سرعت هوایی را طبق قرارداد مجاز می‌دانست.",
+        "why_it_matters": "این اقدام مرزهای حقوقی و فنی استفاده از خدمات ماهواره‌ای تجاری در درگیری‌های نظامی مدرن را به چالش می‌کشد.",
+        "source_name": "www.theverge.com",
+        "source_url": "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+        "image_prompt": "Editorial realistic photograph of a satellite communication terminal mounted outdoors under a dramatic overcast sky, depicting satellite ground connectivity in a vast landscape, cinematic lighting, photorealistic, 16:9 aspect ratio, no text, no logo",
+        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STKB355_SPACEX_C.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200",
+        "category": "aerospace"
+      },
+      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2025/05/STKB355_SPACEX_C.jpg?quality=90&strip=all&crop=0%2C9.9676601489831%2C100%2C80.064679702034&w=1200",
+      "preview_sent": false,
+      "status": "pending",
+      "created_at": "2026-12-24T06:19:16.740811+00:00"
     }
   ],
   "last_published_urls": [
