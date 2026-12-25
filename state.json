@@ -138,10 +138,11 @@
       },
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/s133e010447-1152x648.jpg",
       "preview_sent": true,
-      "status": "pending",
+      "status": "publishing",
       "created_at": "2026-12-23T06:20:43.806953+00:00",
       "preview_message_id": 55,
-      "preview_sent_at": "2026-12-23T06:20:45.414405+00:00"
+      "preview_sent_at": "2026-12-23T06:20:45.414405+00:00",
+      "publish_started_at": "2026-12-25T10:34:04.573217+00:00"
     }
   ],
   "last_published_urls": [
