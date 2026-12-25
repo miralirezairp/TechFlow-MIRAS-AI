@@ -77,7 +77,7 @@ class TelegramDeliveryTests(unittest.TestCase):
         self.assertEqual(result["message_id"], 42)
         self.assertEqual(mocked_call.call_count, 2)
         self.assertEqual(mocked_call.call_args.args[1], "sendMessage")
-        sent_text = mocked_call.call_args.kwargs["data"]["text"]
+        sent_text = mocked_call.call_args.args[2]["text"]
         self.assertGreater(len(sent_text), 1020)
         self.assertTrue(sent_text.endswith("#تکنولوژی #هوش_مصنوعی"))
 
