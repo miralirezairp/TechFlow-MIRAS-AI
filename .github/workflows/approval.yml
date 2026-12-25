@@ -1,34 +1,11 @@
-name: TechFlow approval listener
+name: Legacy TechFlow approval listener (disabled)
 on:
-  schedule:
-    - cron: "*/5 * * * *"
   workflow_dispatch:
-  workflow_run:
-    workflows: ["TechFlow daily news"]
-    types: [completed]
 permissions:
-  contents: write
-  actions: write
-concurrency:
-  group: techflow-state
-  cancel-in-progress: false
+  contents: read
 jobs:
-  poll:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+  disabled:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.11"
-      - run: pip install -r requirements.txt
-      - name: Check Telegram approvals
-        env:
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          ADMIN_USER_ID: ${{ secrets.ADMIN_USER_ID }}
-          TELEGRAM_CHANNEL_ID: ${{ secrets.TELEGRAM_CHANNEL_ID }}
-          GITHUB_TOKEN: ${{ github.token }}
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          GITHUB_REF_NAME: ${{ github.ref_name }}
-        run: python main.py poll
+      - name: Explain cutover
+        run: echo "Telegram approvals are handled by the Railway TechFlow Worker."
