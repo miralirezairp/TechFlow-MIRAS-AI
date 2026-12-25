@@ -85,7 +85,7 @@ def _article_message(article, include_hashtags=True):
         f"🔗 <b>منبع:</b> <a href=\"{source_url}\">{source_name}</a>",
     ]
     if include_hashtags:
-        sections.append("#تکنولوژی  #هوش_مصنوعی")
+        sections.append("#تکنولوژی #هوش_مصنوعی")
     return "\n\n".join(part for part in sections if part)
 
 
