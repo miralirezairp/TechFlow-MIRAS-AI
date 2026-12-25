@@ -19,3 +19,11 @@ def callback_action(data):
     if not separator or action not in {"approve", "reject"} or not article_id:
         return None
     return action, article_id
+
+
+
+def advance_update_offset(current_offset, update_id, processed):
+    """Advance Telegram's offset only after the update was handled successfully."""
+    if not processed:
+        return int(current_offset)
+    return max(int(current_offset), int(update_id) + 1)
