@@ -15,6 +15,7 @@ from .database import (
     mark_interrupted_publications,
 )
 from .engine import generate_for_slot
+from .policy import advance_update_offset
 from .telegram import ADMIN, TOKEN, updates, preview, publish_article, delete_webhook
 from techflow.telegram_bot import send_status, answer_callback
 
@@ -157,7 +158,7 @@ def polling_loop():
                 # Otherwise Telegram must redeliver the update on the next poll.
                 if not processed:
                     break
-                offset = max(offset, update_id + 1)
+                offset = advance_update_offset(offset, update_id, processed)
                 with SessionLocal.begin() as session:
                     session.merge(Setting(key="telegram_offset", value=str(offset)))
         except Exception:
