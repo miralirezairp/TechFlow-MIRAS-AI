@@ -330,12 +330,19 @@ def poll():
         for update in updates or []:
             update_id = int(update["update_id"])
             cb = update.get("callback_query")
+            processed = True
             if cb:
                 try:
                     process_callback(state, cb, token, admin, channel)
                 except Exception as exc:
+                    processed = False
                     print(f"Callback processing failed: {type(exc).__name__}: {exc}", flush=True)
-                    notify_admin(token, admin, f"⚠️ پردازش درخواست تأیید با خطا روبه‌رو شد؛ سیستم در اجرای بعدی دوباره بررسی می‌کند.\n{str(exc)[:300]}")
+                    notify_admin(token, admin, f"⚠️ پردازش درخواست تأیید با خطا روبه‌رو شد؛ درخواست در صف تلگرام نگه داشته شد تا دوباره پردازش شود.\\n{str(exc)[:300]}")
+
+            # Never advance Telegram's offset when a callback failed internally.
+            # Keeping the old offset makes Telegram redeliver the update next run.
+            if not processed:
+                break
             offset = max(offset, update_id + 1)
             state["update_offset"] = offset
             save_state(state)
