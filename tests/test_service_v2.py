@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 
 from service_v2.policy import (
     SCHEDULE, advance_update_offset, callback_action, recover_status,
@@ -35,7 +36,7 @@ class ServiceV2PolicyTests(unittest.TestCase):
 
 
 class TelegramDeliveryTests(unittest.TestCase):
-    @unittest.mock.patch("techflow.telegram_bot.call")
+    @patch("techflow.telegram_bot.call")
     def test_photo_timeout_does_not_send_duplicate_text(self, mocked_call):
         import requests
         from techflow.telegram_bot import publish
