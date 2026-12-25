@@ -1,5 +1,9 @@
 name: TechFlow daily news
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/manual-test-trigger'
   schedule:
     # GitHub cron uses UTC. Tehran is UTC+03:30.
     - cron: "30 3 * * *"  # 07:00 Tehran
