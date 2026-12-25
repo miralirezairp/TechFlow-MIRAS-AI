@@ -88,6 +88,42 @@
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
       "preview_sent": true,
       "status": "pending"
+    },
+    {
+      "id": "3d47c2339f",
+      "article": {
+        "headline": "چرخ‌ها به جای پا؛ تغییر استراتژی ربات‌های انسان‌نما برای تسخیر انبارها",
+        "summary": "تولیدکنندگان رباتیک برای غلبه بر چالش‌های سقوط و مصرف بالای انرژی ربات‌های دوپا، در حال ترکیب بالاتنه انسان‌نما با پایه‌های چرخ‌دار در محیط‌های صنعتی هستند.",
+        "body": "علیرغم نمایش‌های تبلیغاتی پر سر و صدا، ربات‌های انسان‌نمای دوپا هنوز موفق به استقرار گسترده در محیط‌های تجاری نشده‌اند. عواملی نظیر هزینه بالا، پیچیدگی فنی و به‌ویژه خطر بالقوه برهم‌خوردن تعادل و سقوط روی کارگران، خریداران صنعتی را نگران کرده است. در ربات‌های دوپا، حفظ مداوم تعادل دینامیکی باتری زیادی مصرف می‌کند و نیاز به قطعات مقاوم در برابر ضربه ناشی از سقوط، وزن و هزینه دستگاه را افزایش می‌دهد. از این رو، برخی شرکت‌ها به ساخت ربات‌هایی با بالاتنه انسان‌نما اما با پایه چرخ‌دار برای محیط‌های منظم و پیش‌بینی‌پذیر انبارها و خطوط تولید روی آورده‌اند. برای نمونه، شرکت والدن رباتیکس (برآمده از مؤسسه تحقیقاتی تویوتا) قصد دارد ربات چرخ‌دار والدن ۱ را با همکاری تویوتا و سامسونگ به تولید برساند. پایه‌های چرخ‌دار علاوه بر مصرف صفر انرژی هنگام توقف و رفع ریسک واژگونی، با استانداردهای ایمنی موجود در کارخانه‌ها برای ربات‌های متحرک کاملاً همخوانی دارند.",
+        "why_it_matters": "حذف پاهای ناپایدار و استفاده از چرخ، مسیر ورود بالاتنه‌های ماهر انسان‌نما به انبارهای صنعتی را اقتصادی‌تر، ایمن‌تر و سریع‌تر می‌سازد.",
+        "source_name": "spectrum.ieee.org",
+        "source_url": "https://spectrum.ieee.org/wheeled-humanoid-robot",
+        "image_prompt": "An editorial photograph of a modern industrial robot featuring a dexterous humanoid upper torso with two articulated arms mounted on a sleek wheeled mobile base, navigating the aisle of a high-tech modern warehouse with tall shelves, realistic industrial lighting, photorealistic, 16:9 aspect ratio, no text, no logo",
+        "source_image_url": "https://spectrum.ieee.org/media-library/image.jpg?id=68933859&width=1200&height=600&coordinates=0%2C255%2C0%2C256",
+        "category": "robotics_industry"
+      },
+      "image_url": "https://spectrum.ieee.org/media-library/image.jpg?id=68933859&width=1200&height=600&coordinates=0%2C255%2C0%2C256",
+      "preview_sent": false,
+      "status": "pending",
+      "created_at": "2026-12-25T12:12:09.352446+00:00"
+    },
+    {
+      "id": "f278851f40",
+      "article": {
+        "headline": "نگاه فضاپیمای اسیریس-اپکس به زمین برای کشف اقیانوس‌های سیارات دوردست",
+        "summary": "فضاپیمای اسیریس-اپکس ناسا هنگام پرواز به سوی سیارک آپوفیس، با رصد زمین در فاز هلالی، بازتاب نور خورشید روی اقیانوس‌ها را ثبت کرد. این رصدها الگویی تجربی برای کشف آب مایع در سیارات فراخورشیدی فراهم می‌کند.",
+        "body": "تیمی به رهبری امی سایمون در مرکز پروازهای فضایی گادرد ناسا با استفاده از فضاپیمای اسیریس-اپکس، زمین را در فاز هلالی رصد کردند تا نحوه شناسایی سیارات زیست‌پذیر فراخورشیدی را شبیه‌سازی کنند. این فضاپیما که مأموریت اصلی خود را در سیارک بنو به پایان رسانده و راهی سیارک آپوفیس است، بین اوت و سپتامبر ۲۰۲۵ زمین را در زوایای فازی ۹۰ تا ۱۱۵ درجه مورد بررسی قرار داد. طی این رصدها از طیف‌سنج OVIRS استفاده شد؛ ابزاری که برای تحلیل مواد معدنی بنو طراحی شده بود اما توانست خطوط جذبی جو زمین نظیر اکسیژن، بخار آب و متان را آشکار کند. نتایج نشان داد که زمین در زوایای هلالی بسیار درخشان‌تر از مدل‌های استاندارد عمل می‌کند. همچنین در طول‌موج‌های فروسرخ بالای ۱۵۰۰ نانومتر، پدیده درخشش و بازتاب آینه‌ای نور خورشید از سطح اقیانوس‌ها ثبت شد. این داده‌ها به رصدگاه آینده دنیاهای زیست‌پذیر ناسا در دهه ۲۰۴۰ کمک می‌کند تا وجود آب مایع سطحی را در سیارات فراخورشیدی تشخیص دهد.",
+        "why_it_matters": "ردیابی درخشش اقیانوسی کلیدی‌ترین روش برای اثبات وجود آب مایع سطحی و امکان سکونت‌پذیری در سیارات خارج از منظومه شمسی است.",
+        "source_name": "arstechnica.com",
+        "source_url": "https://arstechnica.com/science/2026/12/a-spacecraft-looked-back-at-earth-to-see-how-to-spot-oceans-on-exoplanets/",
+        "image_prompt": "Editorial realistic photography style, a cinematic view of planet Earth seen from deep space as a slender crescent, with bright sunlight specular glint reflection on the curved dark ocean surface against deep black cosmos, subtle atmospheric haze, 16:9 aspect ratio, no text, no logos.",
+        "source_image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/splash-2-jpg.webp.jpeg",
+        "category": "aerospace"
+      },
+      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/splash-2-jpg.webp.jpeg",
+      "preview_sent": false,
+      "status": "pending",
+      "created_at": "2026-12-25T12:12:09.352467+00:00"
     }
   ],
   "last_published_urls": [
