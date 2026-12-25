@@ -1,6 +1,8 @@
 import unittest
 
-from service_v2.policy import SCHEDULE, callback_action, recover_status
+from service_v2.policy import (
+    SCHEDULE, advance_update_offset, callback_action, recover_status,
+)
 
 
 class ServiceV2PolicyTests(unittest.TestCase):
@@ -18,6 +20,11 @@ class ServiceV2PolicyTests(unittest.TestCase):
         self.assertEqual(recover_status("publishing"), "publish_uncertain")
         self.assertEqual(recover_status("pending"), "pending")
         self.assertEqual(recover_status("published"), "published")
+
+    def test_offset_advances_only_after_successful_processing(self):
+        self.assertEqual(advance_update_offset(10, 15, True), 16)
+        self.assertEqual(advance_update_offset(10, 15, False), 10)
+        self.assertEqual(advance_update_offset(20, 15, True), 20)
 
     def test_callback_validation(self):
         self.assertEqual(callback_action("approve:abc123"), ("approve", "abc123"))
