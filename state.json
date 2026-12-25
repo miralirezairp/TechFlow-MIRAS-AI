@@ -103,7 +103,8 @@
       },
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
       "preview_sent": true,
-      "status": "pending"
+      "status": "publishing",
+      "publish_started_at": "2026-12-25T10:34:18.677556+00:00"
     }
   ],
   "last_published_urls": [
