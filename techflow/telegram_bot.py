@@ -142,19 +142,39 @@ def publish(token, channel, article, image_url):
     if FALLBACK_CHANNEL not in destinations:
         destinations.append(FALLBACK_CHANNEL)
 
+    # Photo captions have a strict 1024-character limit. Send a concise,
+    # formatted lead with the image, then the complete article as a reply.
+    headline = _rich(article.get("headline"))
+    summary = _rich(article.get("summary"))
+    source_name = _rich(article.get("source_name"))
+    source_url = html.escape(str(article.get("source_url") or ""), quote=True)
+    caption = (
+        f"{article_emoji(article)} <b>{headline}</b>\n\n{summary}\n\n"
+        f"🔗 <a href=\"{source_url}\">{source_name}</a>"
+    )
     last_error = None
     for destination in destinations:
-        # Keep the full article intact. If it exceeds Telegram's photo-caption
-        # limit, publish it as a formatted text post rather than truncating it.
-        if image_url and len(text) <= TELEGRAM_HTML_LIMIT:
+        if image_url:
             try:
-                return call(token, "sendPhoto", {
+                photo = call(token, "sendPhoto", {
                     "chat_id": destination,
                     "photo": image_url,
-                    "caption": text,
+                    "caption": caption,
                     "parse_mode": "HTML"
                 })
+                # Preserve the complete article instead of silently truncating
+                # it to Telegram's photo-caption limit.
+                continuation = call(token, "sendMessage", {
+                    "chat_id": destination,
+                    "text": text,
+                    "parse_mode": "HTML",
+                    "disable_web_page_preview": True,
+                    "reply_to_message_id": photo.get("message_id")
+                })
+                return continuation
             except requests.RequestException:
+                # A timeout can mean Telegram accepted the photo. Never retry
+                # as text or send another copy on an ambiguous transport result.
                 raise
             except Exception as exc:
                 last_error = exc
