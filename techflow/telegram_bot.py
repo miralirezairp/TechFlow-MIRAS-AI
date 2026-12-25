@@ -1,7 +1,12 @@
-import json, time, requests
+import html
+import json
+import re
+import time
+import requests
 
 API = "https://api.telegram.org/bot{}/{}"
 FALLBACK_CHANNEL = "@aimiraschanneltest"
+TELEGRAM_HTML_LIMIT = 1024
 
 
 def call(token, method, data=None, files=None):
@@ -24,16 +29,64 @@ def delete_webhook(token):
 
 
 def article_emoji(article):
-    # One restrained, subject-relevant emoji; keep the headline itself clean.
     category_emojis = {
-        "robotics_industry": "🤖",
-        "aerospace": "🚀",
+        "robotics_industry": "🦾",
+        "aerospace": "🛰️",
         "industrial_ai": "🏭",
         "ai": "🧠",
         "gadgets": "💻",
         "industry": "⚙️"
     }
-    return category_emojis.get(article.get("category"), "🔹")
+    return category_emojis.get(article.get("category"), "🔬")
+
+
+def _rich(value):
+    """Escape source text first, then apply a small, safe Telegram HTML vocabulary."""
+    text = html.escape(str(value or ""), quote=False)
+    # Explicit spoiler markup is supported if the editorial pipeline supplies it.
+    text = re.sub(
+        r"\[\[spoiler\]\](.*?)\[\[/spoiler\]\]",
+        r"<tg-spoiler>\1</tg-spoiler>",
+        text,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    # Keep technical identifiers visually distinct without decorating ordinary prose.
+    text = re.sub(
+        r"\b(GPT[- ]?\d+(?:\.\d+)?[\w.-]*|Claude[ -]?[\w.]+|Gemini[ -]?[\w.]+|"
+        r"H100|H200|B200|GB200|A100|CUDA|ROS\s?\d+(?:\.\d+)?)\b",
+        r"<code>\1</code>",
+        text,
+        flags=re.IGNORECASE,
+    )
+    # Only hide a clearly labelled technical-detail fragment; never hide the main news.
+    text = re.sub(
+        r"((?:جزئیات فنی|مشخصات فنی):\s*)([^\n]+)",
+        r"<b>\1</b><tg-spoiler>\2</tg-spoiler>",
+        text,
+        flags=re.IGNORECASE,
+    )
+    return text
+
+
+def _article_message(article, include_hashtags=True):
+    emoji = article_emoji(article)
+    headline = _rich(article.get("headline"))
+    summary = _rich(article.get("summary"))
+    body = _rich(article.get("body"))
+    importance = _rich(article.get("why_it_matters"))
+    source_name = _rich(article.get("source_name"))
+    source_url = html.escape(str(article.get("source_url") or ""), quote=True)
+
+    sections = [
+        f"{emoji} <b>{headline}</b>",
+        summary,
+        body,
+        f"💡 <b>چرا مهم است؟</b>\n{importance}",
+        f"🔗 <b>منبع:</b> <a href=\"{source_url}\">{source_name}</a>",
+    ]
+    if include_hashtags:
+        sections.append("#تکنولوژی  #هوش_مصنوعی")
+    return "\n\n".join(part for part in sections if part)
 
 
 def send_preview(token, admin, article, image_url=None, article_id=None):
@@ -45,65 +98,63 @@ def send_preview(token, admin, article, image_url=None, article_id=None):
         "gadgets": "گجت و فناوری مصرفی",
         "industry": "صنعت و فناوری"
     }
-    category = category_names.get(article.get("category"), article.get("category", "تکنولوژی"))
-    emoji = article_emoji(article)
+    category = html.escape(str(category_names.get(
+        article.get("category"), article.get("category", "تکنولوژی")
+    )), quote=False)
     text = (
-        f"🗂 حوزه: {category}\n{emoji} {article['headline']}\n\n"
-        f"{article['summary']}\n\nاهمیت خبر: {article['why_it_matters']}\n"
-        f"منبع: {article['source_name']}\n{article['source_url']}\n\n"
-        "برای انتشار تصمیم بگیر."
+        f"🗂 <b>حوزه:</b> {category}\n\n"
+        f"{_article_message(article, include_hashtags=False)}"
+        "\n\nبرای انتشار تصمیم بگیر."
     )
     keyboard = {"inline_keyboard": [[
         {"text": "✅ تأیید و انتشار", "callback_data": f"approve:{article_id}"},
         {"text": "❌ رد خبر", "callback_data": f"reject:{article_id}"}
     ]]}
-    if image_url:
+
+    # Telegram photo captions are limited to 1024 characters. Never cut HTML
+    # mid-tag or silently remove the end of the editor's preview.
+    if image_url and len(text) <= TELEGRAM_HTML_LIMIT:
         try:
             return call(token, "sendPhoto", {
                 "chat_id": admin,
                 "photo": image_url,
-                "caption": text[:1020],
+                "caption": text,
+                "parse_mode": "HTML",
                 "reply_markup": json.dumps(keyboard, ensure_ascii=False)
             })
         except requests.RequestException:
-            # A timeout may happen after Telegram accepted the preview.
-            # Do not send a second message as a fallback.
             raise
         except Exception as exc:
             print("Source image rejected; sending text preview:", exc)
+
     return call(token, "sendMessage", {
         "chat_id": admin,
         "text": text,
-        "reply_markup": json.dumps(keyboard, ensure_ascii=False)
+        "parse_mode": "HTML",
+        "reply_markup": json.dumps(keyboard, ensure_ascii=False),
+        "disable_web_page_preview": True
     })
-def publish(token, channel, article, image_url):
-    emoji = article_emoji(article)
-    text = (
-        f"{emoji} {article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n"
-        f"💡 چرا مهم است؟ {article['why_it_matters']}\n\n"
-        f"🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n"
-        "#تکنولوژی #هوش_مصنوعی"
-    )
-    photo_caption = text[:1020]
 
-    # The configured numeric chat ID may be stale or incorrect. Retry the
-    # known public destination by username only when Telegram says chat not found.
+
+def publish(token, channel, article, image_url):
+    text = _article_message(article)
     destinations = [str(channel)]
     if FALLBACK_CHANNEL not in destinations:
         destinations.append(FALLBACK_CHANNEL)
 
     last_error = None
     for destination in destinations:
-        if image_url:
+        # Keep the full article intact. If it exceeds Telegram's photo-caption
+        # limit, publish it as a formatted text post rather than truncating it.
+        if image_url and len(text) <= TELEGRAM_HTML_LIMIT:
             try:
                 return call(token, "sendPhoto", {
                     "chat_id": destination,
                     "photo": image_url,
-                    "caption": photo_caption
+                    "caption": text,
+                    "parse_mode": "HTML"
                 })
             except requests.RequestException:
-                # The photo may already have been accepted. Never fall back to
-                # sendMessage on a transport error, or one approval can publish twice.
                 raise
             except Exception as exc:
                 last_error = exc
@@ -113,13 +164,13 @@ def publish(token, channel, article, image_url):
                 print("Source image rejected; falling back to full text publication:", exc)
 
         try:
-            # Text messages allow up to 4096 characters; preserve the complete article.
             return call(token, "sendMessage", {
                 "chat_id": destination,
-                "text": text
+                "text": text,
+                "parse_mode": "HTML",
+                "disable_web_page_preview": True
             })
         except requests.RequestException:
-            # The delivery result is ambiguous; caller records publish_uncertain.
             raise
         except Exception as exc:
             last_error = exc
@@ -141,8 +192,6 @@ def answer_callback(token, callback_id, message):
             "text": message
         })
     except Exception as exc:
-        # Telegram callback queries expire quickly. A stale UI acknowledgement
-        # must never block the actual approve/reject action carried by the update.
         if "query is too old" in str(exc).lower() or "response timeout expired" in str(exc).lower():
             print(f"Callback acknowledgement expired; processing action anyway: {exc}", flush=True)
             return None
@@ -159,8 +208,6 @@ def get_updates(token, offset, timeout=35):
         "timeout": timeout,
         "allowed_updates": json.dumps(["callback_query"])
     }
-    # Long polling occasionally gets a transient TLS reset or connection drop.
-    # Retry those failures instead of losing the entire approval-listener run.
     last_error = None
     for attempt in range(5):
         try:
