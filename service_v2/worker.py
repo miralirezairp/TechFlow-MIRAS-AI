@@ -3,25 +3,27 @@ import logging
 import os
 import threading
 import time
-from datetime import datetime
-from zoneinfo import ZoneInfo
 
 import requests
-from apscheduler.schedulers.blocking import BlockingScheduler
 from sqlalchemy import select
 
 from .database import (
     Article, Setting, SessionLocal, import_legacy_state, init_db,
     mark_interrupted_publications,
 )
-from .engine import generate_for_slot
 from .policy import advance_update_offset
-from .telegram import ADMIN, TOKEN, updates, preview, publish_article, delete_webhook
+from .telegram import ADMIN, CHANNEL, TOKEN, updates, publish_article, delete_webhook
 from techflow.telegram_bot import send_status, answer_callback
 
-log = logging.getLogger("techflow.v2")
-TZ = ZoneInfo("Asia/Tehran")
+log = logging.getLogger("techflow.publisher")
 STOP = threading.Event()
+
+# GitHub remains the news-generation system of record. This service only
+# imports its pending drafts, receives Telegram decisions, and publishes.
+GITHUB_STATE_URL = os.getenv(
+    "GITHUB_STATE_URL",
+    "https://raw.githubusercontent.com/miralirezairp/TechFlow-MIRAS-AI/main/state.json",
+)
 
 
 def safe_notify(message):
@@ -31,39 +33,59 @@ def safe_notify(message):
         log.exception("Could not notify administrator")
 
 
-def send_pending_previews():
-    with SessionLocal() as session:
-        rows = session.scalars(
-            select(Article).where(
-                Article.status == "pending",
-                Article.preview_message_id.is_(None),
-            ).order_by(Article.created_at)
-        ).all()
-        pending = [(row.id, json.loads(row.payload), row.image_url) for row in rows]
+def sync_github_pending():
+    """Import new GitHub-generated drafts without overwriting local decisions."""
+    response = requests.get(GITHUB_STATE_URL, timeout=20)
+    response.raise_for_status()
+    state = response.json()
+    imported = 0
 
-    for article_id, payload, image in pending:
-        try:
-            msg = preview(article_id, payload, image)
-            with SessionLocal.begin() as session:
-                row = session.get(Article, article_id)
-                if row and row.status == "pending" and row.preview_message_id is None:
-                    row.preview_chat_id = str(msg.get("chat", {}).get("id", ADMIN))
-                    row.preview_message_id = msg.get("message_id")
-        except Exception:
-            log.exception("Preview delivery failed for %s; draft remains queued", article_id)
+    with SessionLocal.begin() as session:
+        for item in state.get("pending_articles", []):
+            payload = item.get("article") if isinstance(item, dict) else None
+            if not isinstance(payload, dict):
+                continue
+            source_url = payload.get("source_url")
+            article_id = str(item.get("id") or "")
+            if not source_url or not article_id:
+                continue
 
+            existing = session.get(Article, article_id)
+            if existing is None:
+                existing = session.scalar(
+                    select(Article).where(Article.source_url == source_url)
+                )
+            if existing is not None:
+                # A local published/rejected/uncertain decision is authoritative.
+                continue
 
-def generate_slot(category):
-    try:
-        article_id = generate_for_slot(category)
-        if article_id:
-            send_pending_previews()
-            log.info("Queued article %s for %s", article_id, category)
-        else:
-            log.info("No qualified article for %s; existing queue preserved", category)
-    except Exception:
-        log.exception("Generation failed for %s", category)
-        safe_notify(f"⚠️ تولید خبر در نوبت {category} با خطا روبه‌رو شد؛ صف قبلی حفظ شد.")
+            preview_message_id = item.get("preview_message_id")
+            if item.get("preview_sent") and preview_message_id is None:
+                preview_message_id = 0
+
+            session.add(Article(
+                id=article_id,
+                source_url=source_url,
+                payload=json.dumps(payload, ensure_ascii=False),
+                image_url=item.get("image_url") or payload.get("source_image_url"),
+                status="pending",
+                preview_message_id=preview_message_id,
+            ))
+            imported += 1
+
+        # The old GitHub listener's offset is the safe cutover point. Never
+        # move the Telegram offset backwards when the local DB is newer.
+        setting = session.get(Setting, "telegram_offset")
+        local_offset = int(setting.value) if setting else 0
+        source_offset = int(state.get("update_offset", 0) or 0)
+        session.merge(Setting(
+            key="telegram_offset",
+            value=str(max(local_offset, source_offset)),
+        ))
+
+    if imported:
+        log.info("Imported %s new pending draft(s) from GitHub state", imported)
+    return imported
 
 
 def handle_callback(callback):
@@ -79,48 +101,72 @@ def handle_callback(callback):
 
     action, separator, article_id = callback.get("data", "").partition(":")
     if not separator or action not in ("approve", "reject") or not article_id:
+        safe_notify("⚠️ درخواست تأیید نامعتبر بود.")
         return
+
+    # A newly generated preview may have been created after the last poll.
+    # Refresh the public GitHub queue before looking up its callback ID.
+    sync_github_pending()
 
     with SessionLocal.begin() as session:
         row = session.get(Article, article_id, with_for_update=True)
-        if not row or row.status != "pending":
-            log.info("Ignoring duplicate or stale action for article %s", article_id)
-            return
-        if action == "reject":
-            row.status = "rejected"
-            headline = json.loads(row.payload).get("headline", article_id)
-            rejected = True
+        if not row:
+            missing = True
+            status = None
+            headline = article_id
             payload = None
             image = None
         else:
-            row.status = "publishing"
-            payload = json.loads(row.payload)
-            image = row.image_url
+            missing = False
+            status = row.status
+            payload = json.loads(row.payload or "{}")
             headline = payload.get("headline", article_id)
-            rejected = False
+            image = row.image_url
 
-    if rejected:
+            if status != "pending":
+                pass
+            elif action == "reject":
+                row.status = "rejected"
+            else:
+                # Claim the article before the external send. A crash or
+                # network ambiguity must never cause an automatic duplicate.
+                row.status = "publishing"
+
+    if missing:
+        safe_notify("⚠️ پیش‌نویس این خبر در صف پیدا نشد؛ وضعیت GitHub را بررسی کنید.")
+        return
+
+    if status != "pending":
+        safe_notify(f"این خبر قبلاً تعیین‌تکلیف شده است (وضعیت: {status}).")
+        return
+
+    if action == "reject":
         safe_notify(f"❌ خبر رد شد: {headline}")
         return
 
     try:
         result = publish_article(payload, image)
-    except requests.RequestException as exc:
-        # The request may have reached Telegram even if the response was lost.
+    except requests.RequestException:
         with SessionLocal.begin() as session:
             row = session.get(Article, article_id)
             if row:
                 row.status = "publish_uncertain"
-        safe_notify(f"⚠️ نتیجه ارسال نامشخص است؛ برای جلوگیری از انتشار تکراری، ارسال مجدد متوقف شد. کانال را بررسی کنید: {headline}")
+        safe_notify(
+            f"⚠️ نتیجه ارسال تلگرام نامشخص است؛ برای جلوگیری از انتشار تکراری، "
+            f"ارسال مجدد متوقف شد. کانال را بررسی کنید: {headline}"
+        )
         log.exception("Uncertain Telegram delivery for %s", article_id)
         return
     except Exception as exc:
-        # Telegram's explicit API rejection is retryable after the cause is fixed.
+        # An explicit Telegram API rejection is retryable after the cause is fixed.
         with SessionLocal.begin() as session:
             row = session.get(Article, article_id)
             if row:
                 row.status = "pending"
-        safe_notify(f"❌ تلگرام انتشار را نپذیرفت؛ خبر در صف باقی ماند: {headline}\n{str(exc)[:250]}")
+        safe_notify(
+            f"❌ تلگرام انتشار را نپذیرفت؛ خبر در صف باقی ماند: {headline}\n"
+            f"{str(exc)[:250]}"
+        )
         log.exception("Telegram rejected publication for %s", article_id)
         return
 
@@ -129,7 +175,9 @@ def handle_callback(callback):
         if row:
             row.status = "published"
             row.telegram_message_id = result.get("message_id")
-    safe_notify(f"✅ خبر با موفقیت منتشر شد: {headline}")
+
+    safe_notify(f"✅ خبر مستقیماً توسط ربات در کانال منتشر شد: {headline}")
+    log.info("Published article %s as Telegram message %s", article_id, result.get("message_id"))
 
 
 def polling_loop():
@@ -137,6 +185,7 @@ def polling_loop():
         setting = session.get(Setting, "telegram_offset")
         offset = int(setting.value) if setting else 0
 
+    log.info("Telegram approval polling started at offset %s", offset)
     while not STOP.is_set():
         try:
             batch = updates(offset)
@@ -144,6 +193,7 @@ def polling_loop():
                 update_id = int(update["update_id"])
                 callback = update.get("callback_query")
                 processed = True
+
                 if callback:
                     try:
                         handle_callback(callback)
@@ -154,10 +204,9 @@ def polling_loop():
                             update_id,
                         )
 
-                # Persist the offset only after the callback's DB/action path completed.
-                # Otherwise Telegram must redeliver the update on the next poll.
                 if not processed:
                     break
+
                 offset = advance_update_offset(offset, update_id, processed)
                 with SessionLocal.begin() as session:
                     session.merge(Setting(key="telegram_offset", value=str(offset)))
@@ -167,7 +216,7 @@ def polling_loop():
 
 
 def main():
-    required = ("DATABASE_URL", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID", "GEMINI_API_KEY")
+    required = ("DATABASE_URL", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID")
     missing = [key for key in required if not os.getenv(key)]
     if missing:
         raise RuntimeError("Missing Railway environment variables: " + ", ".join(missing))
@@ -178,43 +227,22 @@ def main():
     )
     init_db()
 
-    imported = import_legacy_state()
+    migrated = import_legacy_state()
     interrupted = mark_interrupted_publications()
-    log.info("Database ready; migrated %s legacy records; marked %s interrupted sends uncertain", imported, interrupted)
+    log.info(
+        "Database ready; migrated %s legacy records; marked %s interrupted sends uncertain",
+        migrated, interrupted,
+    )
 
-    try:
-        delete_webhook(TOKEN)
-    except Exception:
-        log.exception("Could not clear Telegram webhook; polling will continue")
+    # Synchronize pending drafts and the previous listener's offset before
+    # taking ownership of Telegram getUpdates.
+    sync_github_pending()
 
-    if imported:
-        safe_notify(f"♻️ مهاجرت نسخه جدید انجام شد؛ {imported} رکورد قدیمی به دیتابیس منتقل شد.")
+    # Telegram allows either webhook or getUpdates polling, not both.
+    delete_webhook(TOKEN)
+    safe_notify("🟢 سرویس مستقل تأیید و انتشار TechFlow فعال شد.")
 
-    scheduler = BlockingScheduler(timezone=TZ)
-    for clock, category in (
-        ("07:00", "robotics_industry"),
-        ("09:00", "aerospace"),
-        ("11:00", "industrial_ai"),
-    ):
-        hour, minute = map(int, clock.split(":"))
-        scheduler.add_job(
-            generate_slot,
-            "cron",
-            hour=hour,
-            minute=minute,
-            args=[category],
-            id=f"news-{category}",
-            replace_existing=True,
-            misfire_grace_time=1800,
-            coalesce=True,
-            max_instances=1,
-        )
-
-    polling = threading.Thread(target=polling_loop, daemon=True, name="telegram-polling")
-    polling.start()
-    send_pending_previews()
-    log.info("TechFlow v2 online; timezone=Asia/Tehran; schedules=07:00,09:00,11:00")
-    scheduler.start()
+    polling_loop()
 
 
 if __name__ == "__main__":
