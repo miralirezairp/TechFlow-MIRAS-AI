@@ -32,5 +32,54 @@ class ServiceV2PolicyTests(unittest.TestCase):
         self.assertIsNone(callback_action("delete:abc123"))
         self.assertIsNone(callback_action("approve:"))
 
+
+
+class TelegramDeliveryTests(unittest.TestCase):
+    @unittest.mock.patch("techflow.telegram_bot.call")
+    def test_photo_timeout_does_not_send_duplicate_text(self, mocked_call):
+        import requests
+        from techflow.telegram_bot import publish
+
+        article = {
+            "category": "robotics_industry",
+            "headline": "خبر آزمایشی رباتیک",
+            "summary": "خلاصه خبر آزمایشی.",
+            "body": "متن کامل خبر. " * 120,
+            "why_it_matters": "اهمیت خبر آزمایشی.",
+            "source_name": "منبع آزمایشی",
+            "source_url": "https://example.com/story",
+        }
+        mocked_call.side_effect = requests.Timeout("response timed out")
+        with self.assertRaises(requests.Timeout):
+            publish("token", "@channel", article, "https://example.com/image.jpg")
+        self.assertEqual(mocked_call.call_count, 1)
+        self.assertEqual(mocked_call.call_args.args[1], "sendPhoto")
+
+    @unittest.mock.patch("techflow.telegram_bot.call")
+    def test_photo_api_rejection_falls_back_to_full_text(self, mocked_call):
+        from techflow.telegram_bot import publish
+
+        article = {
+            "category": "robotics_industry",
+            "headline": "خبر آزمایشی رباتیک",
+            "summary": "خلاصه خبر آزمایشی.",
+            "body": "متن کامل خبر. " * 120,
+            "why_it_matters": "اهمیت خبر آزمایشی.",
+            "source_name": "منبع آزمایشی",
+            "source_url": "https://example.com/story",
+        }
+        mocked_call.side_effect = [
+            RuntimeError("Telegram API sendPhoto failed (HTTP 400): wrong file identifier"),
+            {"message_id": 42},
+        ]
+        result = publish("token", "@channel", article, "bad-image-reference")
+        self.assertEqual(result["message_id"], 42)
+        self.assertEqual(mocked_call.call_count, 2)
+        self.assertEqual(mocked_call.call_args.args[1], "sendMessage")
+        sent_text = mocked_call.call_args.kwargs["data"]["text"]
+        self.assertGreater(len(sent_text), 1020)
+        self.assertTrue(sent_text.endswith("#تکنولوژی #هوش_مصنوعی"))
+
+
 if __name__ == "__main__":
     unittest.main()
