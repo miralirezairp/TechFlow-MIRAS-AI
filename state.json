@@ -87,24 +87,6 @@
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
       "preview_sent": true,
       "status": "pending"
-    },
-    {
-      "id": "1d1443ad36",
-      "article": {
-        "headline": "انتشار آخرین تصاویر مدارگرد ادیسی ناسا پس از ۲۵ سال مأموریت در مریخ",
-        "summary": "ناسا آخرین تصاویر ثبت‌شده توسط مدارگرد باسابقه مارس ادیسی را پس از اتمام سوخت و پایان رسمی مأموریت ۲۵ ساله آن در مدار مریخ منتشر کرد.",
-        "body": "ناسا آخرین تصاویر ارسالی از مدارگرد «مارس ادیسی» را پس از پایان مأموریت آن در ۷ دسامبر منتشر کرد. این فضاپیما پس از ۲۵ سال چرخش به دور سیاره سرخ و انجام ۱۱۰ هزار مدارگردی، بیش از ۱.۵ میلیون تصویر از سطح و جو مریخ ثبت کرده است. تصاویر سیاه‌وسفید نهایی، عوارض معروفی از جمله دهانه گیل، محل فرود کاوشگر کیوریاسیتی در سال ۲۰۱۲، و کوه شارپ را نشان می‌دهند. ادیسی در طول مأموریت خود علاوه بر تصویربرداری، به عنوان یک رله ارتباطی میان مریخ‌نوردها و زمین عمل می‌کرد. همچنین تصاویری از تپه‌های ماسه‌ای با دوربین سیستم تصویربرداری انتشار حرارتی ثبت شده که دانشمندان برای تفکیک مواد سطحی به آن وابسته بودند. پایان این مأموریت تاریخی پس از خرابی دومین چرخ عکس‌العملی مدارگرد و اتمام سوخت هیدرازین پیشرانه‌ها با ارسال دستور نهایی ناسا رقم خورد.",
-        "why_it_matters": "مارس ادیسی طولانی‌ترین مأموریت فعال تاریخ در مدار مریخ بود که نقشه‌برداری گسترده و پل ارتباطی حیاتی کاوشگرها با زمین را تأمین می‌کرد.",
-        "source_name": "The Verge",
-        "source_url": "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended",
-        "image_prompt": "Editorial realistic 3D render of NASA's Mars Odyssey spacecraft orbiting the red planet Mars, with detailed Martian craters and terrain visible on the rusty red planetary surface below, deep space background, realistic aerospace photography style, 16:9 aspect ratio, no text, no logos",
-        "source_image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
-        "category": "aerospace"
-      },
-      "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
-      "preview_sent": true,
-      "status": "publishing",
-      "publish_started_at": "2026-12-25T10:34:18.677556+00:00"
     }
   ],
   "last_published_urls": [
@@ -119,7 +101,8 @@
     "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
     "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
     "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
-    "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/"
+    "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+    "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended"
   ],
   "schema_version": 2
 }
