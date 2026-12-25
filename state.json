@@ -122,27 +122,6 @@
       "created_at": "2026-12-23T04:21:41.863278+00:00",
       "preview_message_id": 54,
       "preview_sent_at": "2026-12-23T04:21:43.333130+00:00"
-    },
-    {
-      "id": "0cc9e39c8a",
-      "article": {
-        "headline": "ناسا برای رفع نقص سیستم خنک‌کننده ایستگاه فضایی پیاده‌روی اضطراری برگزار می‌کند",
-        "summary": "به‌دنبال از کار افتادن یکی از حلقه‌های اصلی خنک‌کننده در ایستگاه فضایی بین‌المللی، ناسا دست‌کم دو پیاده‌روی فضایی اضطراری برای تعویض پمپ آمونیاک ترتیب داده است. فضانوردان در شرایط ایمن هستند اما برای جلوگیری از نقص زنجیره‌ای برق، این پمپ ۳۵۴ کیلوگرمی باید جایگزین شود.",
-        "body": "فضانوردان مستقر در ایستگاه فضایی بین‌المللی برای بازگرداندن عملکرد یکی از دو حلقه اصلی خنک‌کننده، طی هفته آینده دست‌کم دو و شاید سه پیاده‌روی فضایی اضطراری انجام خواهند داد. حلقه B که دمای تاسیسات را تنظیم می‌کند، روز دوشنبه به طور غیرمنتظره‌ای متوقف شد. اگرچه ناسا تاکید کرده خدمه در امنیت کامل هستند و حلقه دوم همچنان فعال است، اما توقف دفع گرما می‌تواند به گرمایش شدید تجهیزات توزیع برق و قطعی‌های زنجیره‌ای منجر شود. نخستین عملیات در ۲۴ دسامبر توسط آنیل منون از ناسا و جاشوا کوتریک از آژانس فضایی کانادا انجام می‌شود تا اتصالات سیال و کابل‌های برق پمپ معیوب جدا شوند. دو روز بعد در پیاده‌روی دوم، ماژول پمپ ۳۵۴ کیلوگرمی که ابعادی معادل یک یخچال بزرگ دارد جدا شده و ماژول یدکی نصب خواهد شد. در صورت نیاز به زمان بیشتر، سومین عملیات در ۲۹ دسامبر برنامه‌ریزی شده است.",
-        "why_it_matters": "حفظ سیستم خنک‌کننده برای پایداری سامانه‌های الکتریکی و بقای عملیات خدمه در ایستگاه فضایی حیاتی است.",
-        "source_name": "arstechnica.com",
-        "source_url": "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
-        "image_prompt": "Realistic editorial photograph of an astronaut in a detailed EMU spacesuit performing an extravehicular activity on the exterior of the International Space Station, working near large thermal radiator panels and ammonia cooling equipment, with the vibrant curvature of Earth and deep black space in the background, 16:9 aspect ratio, cinematic lighting, ultra-realistic.",
-        "source_image_url": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/s133e010447-1152x648.jpg",
-        "category": "aerospace"
-      },
-      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2013/07/s133e010447-1152x648.jpg",
-      "preview_sent": true,
-      "status": "publishing",
-      "created_at": "2026-12-23T06:20:43.806953+00:00",
-      "preview_message_id": 55,
-      "preview_sent_at": "2026-12-23T06:20:45.414405+00:00",
-      "publish_started_at": "2026-12-25T10:34:04.573217+00:00"
     }
   ],
   "last_published_urls": [
@@ -155,7 +134,8 @@
     "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
     "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
     "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-    "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown"
+    "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+    "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
   ],
   "schema_version": 2
 }
