@@ -103,27 +103,6 @@
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/12/nasa1.jpg?quality=90&strip=all&crop=0%2C10.723165084465%2C100%2C78.55366983107&w=1200",
       "preview_sent": true,
       "status": "pending"
-    },
-    {
-      "id": "e2064b9c76",
-      "article": {
-        "headline": "استفاده از ربات‌های صنعتی برای ساخت مزارع خورشیدی در بحبوحه کمبود نیرو",
-        "summary": "استارتاپ ماکسیمو رباتیکس با استفاده از هوش مصنوعی فیزیکی و ربات‌های مجهز به بازوی صنعتی، نصب پنل‌های خورشیدی را برای جبران کمبود نیروی کار خودکار کرده است.",
-        "body": "هم‌زمان با پیش‌بینی دو برابر شدن ظرفیت انرژی خورشیدی ایالات متحده طی پنج سال آینده و بحران فزاینده کمبود نیروی کار، شرکت‌ها به سمت اتوماسیون میدانی روی آورده‌اند. استارتاپ Maximo Robotics پلتفرم هوش مصنوعی فیزیکی موسوم به MaxIQ را توسعه داده است که ربات‌های شنی‌دار بزرگِ مجهز به بازوهای صنعتی را هدایت می‌کند تا پنل‌های سنگین خورشیدی را برداشته و با دقت میلی‌متری در ردیف‌ها قرار دهند. این فناوری نرخ نصب به ازای ساعت-شیفت کارگر را ۲.۵ برابر کرده است؛ به‌طوری‌که ترکیب یک ربات و یک اپراتور انسانی روزانه بیش از ۶۰۰ پنل را ثبت و متصل می‌کند. با توجه به چالش ایمنی کار در محیط‌های باز، این ربات‌ها به سیستم توقف خودکار، تشخیص موانع و کنترل سرعت مجهز شده‌اند. به گفته مدیرعامل این مجموعه، در شرایطی که صنعت با کمبود ده‌ها هزار نیروی کار مواجه است، استفاده از ربات‌های صنعتی تخصصی بسیار سریع‌تر و عملی‌تر از انتظار برای تکامل ربات‌های انسان‌نما است.",
-        "why_it_matters": "به‌کارگیری ربات‌های صنعتی در پروژه‌های زیرساختی، مسیر توسعه انرژی‌های تجدیدپذیر را با وجود بحران شدید کمبود نیروی کار هموار می‌کند.",
-        "source_name": "arstechnica.com",
-        "source_url": "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
-        "image_prompt": "Editorial photograph of heavy-duty autonomous tracked robots with industrial robotic arms precisely placing large solar panels on a massive solar farm, realistic daytime industrial setting, photojournalism style, 16:9 aspect ratio, high detail, no text, no logos.",
-        "source_image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-1152x648.jpg",
-        "category": "robotics_industry"
-      },
-      "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/Maximo-Solar-Panel-Installation-Aerial-1152x648.jpg",
-      "preview_sent": true,
-      "status": "publishing",
-      "created_at": "2026-12-23T04:21:41.863278+00:00",
-      "preview_message_id": 54,
-      "preview_sent_at": "2026-12-23T04:21:43.333130+00:00",
-      "publish_started_at": "2026-12-25T10:34:11.422735+00:00"
     }
   ],
   "last_published_urls": [
@@ -137,7 +116,8 @@
     "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
     "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
     "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
-    "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/"
+    "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+    "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/"
   ],
   "schema_version": 2
 }
