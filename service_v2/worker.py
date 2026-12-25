@@ -142,12 +142,21 @@ def polling_loop():
             for update in batch:
                 update_id = int(update["update_id"])
                 callback = update.get("callback_query")
+                processed = True
                 if callback:
                     try:
                         handle_callback(callback)
                     except Exception:
-                        log.exception("Callback processing failed for update %s", update_id)
+                        processed = False
+                        log.exception(
+                            "Callback processing failed for update %s; offset will not advance",
+                            update_id,
+                        )
 
+                # Persist the offset only after the callback's DB/action path completed.
+                # Otherwise Telegram must redeliver the update on the next poll.
+                if not processed:
+                    break
                 offset = max(offset, update_id + 1)
                 with SessionLocal.begin() as session:
                     session.merge(Setting(key="telegram_offset", value=str(offset)))
