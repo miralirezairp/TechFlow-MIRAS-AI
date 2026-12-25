@@ -47,12 +47,12 @@ def send_preview(token, admin, article, image_url=None, article_id=None):
     }
     category = category_names.get(article.get("category"), article.get("category", "تکنولوژی"))
     emoji = article_emoji(article)
-    caption = (
+    text = (
         f"🗂 حوزه: {category}\n{emoji} {article['headline']}\n\n"
         f"{article['summary']}\n\nاهمیت خبر: {article['why_it_matters']}\n"
         f"منبع: {article['source_name']}\n{article['source_url']}\n\n"
         "برای انتشار تصمیم بگیر."
-    )[:1020]
+    )
     keyboard = {"inline_keyboard": [[
         {"text": "✅ تأیید و انتشار", "callback_data": f"approve:{article_id}"},
         {"text": "❌ رد خبر", "callback_data": f"reject:{article_id}"}
@@ -62,26 +62,29 @@ def send_preview(token, admin, article, image_url=None, article_id=None):
             return call(token, "sendPhoto", {
                 "chat_id": admin,
                 "photo": image_url,
-                "caption": caption,
+                "caption": text[:1020],
                 "reply_markup": json.dumps(keyboard, ensure_ascii=False)
             })
+        except requests.RequestException:
+            # A timeout may happen after Telegram accepted the preview.
+            # Do not send a second message as a fallback.
+            raise
         except Exception as exc:
-            print("Source image unavailable; sending text preview:", exc)
+            print("Source image rejected; sending text preview:", exc)
     return call(token, "sendMessage", {
         "chat_id": admin,
-        "text": caption,
+        "text": text,
         "reply_markup": json.dumps(keyboard, ensure_ascii=False)
     })
-
-
 def publish(token, channel, article, image_url):
     emoji = article_emoji(article)
-    caption = (
+    text = (
         f"{emoji} {article['headline']}\n\n{article['summary']}\n\n{article['body']}\n\n"
         f"💡 چرا مهم است؟ {article['why_it_matters']}\n\n"
         f"🔗 منبع: {article['source_name']}\n{article['source_url']}\n\n"
         "#تکنولوژی #هوش_مصنوعی"
-    )[:1020]
+    )
+    photo_caption = text[:1020]
 
     # The configured numeric chat ID may be stale or incorrect. Retry the
     # known public destination by username only when Telegram says chat not found.
@@ -96,20 +99,28 @@ def publish(token, channel, article, image_url):
                 return call(token, "sendPhoto", {
                     "chat_id": destination,
                     "photo": image_url,
-                    "caption": caption
+                    "caption": photo_caption
                 })
+            except requests.RequestException:
+                # The photo may already have been accepted. Never fall back to
+                # sendMessage on a transport error, or one approval can publish twice.
+                raise
             except Exception as exc:
                 last_error = exc
                 if "chat not found" in str(exc).lower():
                     print(f"Channel ID {destination} not found; trying next destination.")
                     continue
-                print("Source image unavailable; trying text publication:", exc)
+                print("Source image rejected; falling back to full text publication:", exc)
 
         try:
+            # Text messages allow up to 4096 characters; preserve the complete article.
             return call(token, "sendMessage", {
                 "chat_id": destination,
-                "text": caption
+                "text": text
             })
+        except requests.RequestException:
+            # The delivery result is ambiguous; caller records publish_uncertain.
+            raise
         except Exception as exc:
             last_error = exc
             if "chat not found" in str(exc).lower():
