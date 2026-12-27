@@ -143,9 +143,11 @@
         "category": "ai"
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=1200,859",
-      "preview_sent": false,
+      "preview_sent": true,
       "status": "pending",
-      "created_at": "2026-12-27T06:11:38.907957+00:00"
+      "created_at": "2026-12-27T06:11:38.907957+00:00",
+      "preview_message_id": 82,
+      "preview_sent_at": "2026-12-27T06:11:40.468200+00:00"
     }
   ],
   "last_published_urls": [
