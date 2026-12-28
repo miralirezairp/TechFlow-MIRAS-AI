@@ -83,7 +83,7 @@ def _article_message(article, include_hashtags=True, channel=FALLBACK_CHANNEL):
         return "\n\n".join(x for x in [*parts, extra, footer] if x)
     def visible(value):
         return len(html.unescape(re.sub(r"<[^>]+>", "", value)).encode("utf-16-le")) // 2
-    for sentence in re.split(r"(?<=[.!?؟])\\s+|\\n+", body):
+    for sentence in re.split(r"(?<=[.!?؟])\s+|\n+", body):
         sentence = sentence.strip()
         if not sentence:
             continue
