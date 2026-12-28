@@ -78,8 +78,23 @@ class TelegramDeliveryTests(unittest.TestCase):
         self.assertEqual(mocked_call.call_count, 2)
         self.assertEqual(mocked_call.call_args.args[1], "sendMessage")
         sent_text = mocked_call.call_args.args[2]["text"]
-        self.assertGreater(len(sent_text), 1020)
-        self.assertTrue(sent_text.endswith("#تکنولوژی #هوش_مصنوعی"))
+        self.assertLessEqual(len(sent_text), 900)
+        self.assertIn("متن کامل خبر.", sent_text)
+        self.assertTrue(sent_text.endswith("<b>@aimiraschanneltest</b>"))
+        self.assertNotIn("چرا مهم", sent_text)
+        self.assertNotIn("example.com", sent_text)
+
+    @unittest.mock.patch("techflow.telegram_bot.call")
+    def test_photo_success_is_exactly_one_post(self, mocked_call):
+        from techflow.telegram_bot import publish
+        mocked_call.return_value = {"message_id": 42}
+        article = {"headline": "تیتر", "summary": "خلاصه.", "body": "جمله اول. جمله دوم.", "source_url": "https://example.com"}
+        publish("token", "@aimiraschanneltest", article, "https://example.com/image.jpg")
+        self.assertEqual(mocked_call.call_count, 1)
+        self.assertEqual(mocked_call.call_args.args[1], "sendPhoto")
+        caption = mocked_call.call_args.args[2]["caption"]
+        self.assertIn("جمله دوم.", caption)
+        self.assertTrue(caption.endswith("<b>@aimiraschanneltest</b>"))
 
 
 if __name__ == "__main__":
