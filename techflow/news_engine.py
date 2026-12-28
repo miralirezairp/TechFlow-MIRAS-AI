@@ -271,8 +271,8 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
     ]
 
     # Three scheduled slots must stay within the free-tier daily request budget.
-    max_total_attempts = int(os.getenv("TECHFLOW_MAX_TOTAL_ATTEMPTS", "3"))
-    max_per_category = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "2"))
+    max_total_attempts = int(os.getenv("TECHFLOW_MAX_TOTAL_ATTEMPTS", "8"))
+    max_per_category = int(os.getenv("TECHFLOW_MAX_ATTEMPTS_PER_CATEGORY", "4"))
     total_attempts = 0
     tried_urls = set()
     service_failures = 0
