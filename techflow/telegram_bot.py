@@ -68,26 +68,35 @@ def _rich(value):
     return text
 
 
-def _article_message(article, include_hashtags=True):
-    emoji = article_emoji(article)
+def _article_message(article, include_hashtags=True, channel=FALLBACK_CHANNEL):
+    """Build one post, fitting whole body sentences within the photo caption."""
     headline = _rich(article.get("headline"))
     summary = _rich(article.get("summary"))
-    body = _rich(article.get("body"))
-    importance = _rich(article.get("why_it_matters"))
-    source_name = _rich(article.get("source_name"))
-    source_url = html.escape(str(article.get("source_url") or ""), quote=True)
-
-    sections = [
-        f"{emoji} <b>{headline}</b>",
-        summary,
-        body,
-        f"💡 <b>چرا مهم است؟</b>\n{importance}",
-        f"🔗 <b>منبع:</b> <a href=\"{source_url}\">{source_name}</a>",
-    ]
-    if include_hashtags:
-        sections.append("#تکنولوژی #هوش_مصنوعی")
-    return "\n\n".join(part for part in sections if part)
-
+    body = str(article.get("body") or "").strip()
+    handle = str(channel or FALLBACK_CHANNEL)
+    if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}", handle):
+        handle = FALLBACK_CHANNEL
+    footer = f"<b>{html.escape(handle)}</b>" if include_hashtags else ""
+    lead = f"{article_emoji(article)} <b>{headline}</b>"
+    parts = [lead, summary] if summary else [lead]
+    def render(extra=""):
+        return "\n\n".join(x for x in [*parts, extra, footer] if x)
+    def visible(value):
+        return len(html.unescape(re.sub(r"<[^>]+>", "", value)).encode("utf-16-le")) // 2
+    for sentence in re.split(r"(?<=[.!?؟])\\s+|\\n+", body):
+        sentence = sentence.strip()
+        if not sentence:
+            continue
+        candidate = " ".join(x for x in [parts[2] if len(parts) > 2 else "", _rich(sentence)] if x)
+        if visible(render(candidate)) > 900:
+            break
+        if len(parts) > 2:
+            parts[2] = candidate
+        else:
+            parts.append(candidate)
+    if visible(render()) > 900:
+        raise ValueError("Headline or summary exceeds the safe single-post limit")
+    return render()
 
 def send_preview(token, admin, article, image_url=None, article_id=None):
     category_names = {
@@ -137,57 +146,29 @@ def send_preview(token, admin, article, image_url=None, article_id=None):
 
 
 def publish(token, channel, article, image_url):
-    text = _article_message(article)
+    """Send exactly one channel message."""
+    text = _article_message(article, channel=channel)
     destinations = [str(channel)]
     if FALLBACK_CHANNEL not in destinations:
         destinations.append(FALLBACK_CHANNEL)
-
-    # Photo captions have a strict 1024-character limit. Send a concise,
-    # formatted lead with the image, then the complete article as a reply.
-    headline = _rich(article.get("headline"))
-    summary = _rich(article.get("summary"))
-    source_name = _rich(article.get("source_name"))
-    source_url = html.escape(str(article.get("source_url") or ""), quote=True)
-    caption = (
-        f"{article_emoji(article)} <b>{headline}</b>\n\n{summary}\n\n"
-        f"🔗 <a href=\"{source_url}\">{source_name}</a>"
-    )
     last_error = None
     for destination in destinations:
         if image_url:
             try:
-                photo = call(token, "sendPhoto", {
-                    "chat_id": destination,
-                    "photo": image_url,
-                    "caption": caption,
+                return call(token, "sendPhoto", {
+                    "chat_id": destination, "photo": image_url, "caption": text,
                     "parse_mode": "HTML"
                 })
-                # Preserve the complete article instead of silently truncating
-                # it to Telegram's photo-caption limit.
-                continuation = call(token, "sendMessage", {
-                    "chat_id": destination,
-                    "text": text,
-                    "parse_mode": "HTML",
-                    "disable_web_page_preview": True,
-                    "reply_to_message_id": photo.get("message_id")
-                })
-                return continuation
             except requests.RequestException:
-                # A timeout can mean Telegram accepted the photo. Never retry
-                # as text or send another copy on an ambiguous transport result.
                 raise
             except Exception as exc:
                 last_error = exc
                 if "chat not found" in str(exc).lower():
-                    print(f"Channel ID {destination} not found; trying next destination.")
                     continue
-                print("Source image rejected; falling back to full text publication:", exc)
-
+                print("Photo rejected before publication; using one text message:", exc)
         try:
             return call(token, "sendMessage", {
-                "chat_id": destination,
-                "text": text,
-                "parse_mode": "HTML",
+                "chat_id": destination, "text": text, "parse_mode": "HTML",
                 "disable_web_page_preview": True
             })
         except requests.RequestException:
@@ -195,15 +176,9 @@ def publish(token, channel, article, image_url):
         except Exception as exc:
             last_error = exc
             if "chat not found" in str(exc).lower():
-                print(f"Channel {destination} not found; trying next destination.")
                 continue
             raise
-
-    raise RuntimeError(
-        f"Could not find the destination channel using configured ID or {FALLBACK_CHANNEL}. "
-        f"Last Telegram error: {last_error}"
-    )
-
+    raise RuntimeError(f"Could not publish to the configured channel: {last_error}")
 
 def answer_callback(token, callback_id, message):
     try:
