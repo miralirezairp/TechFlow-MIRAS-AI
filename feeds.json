@@ -6,7 +6,10 @@
     "https://www.theverge.com/rss/index.xml",
     "https://feeds.arstechnica.com/arstechnica/index",
     "https://techcrunch.com/feed/",
-    "https://blog.google/technology/ai/rss/"
+    "https://blog.google/technology/ai/rss/",
+    "https://news.google.com/rss/search?q=industrial+robotics+OR+humanoid+robot+OR+factory+automation&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=industrial+AI+OR+smart+factory+OR+predictive+maintenance&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=aerospace+OR+spacecraft+OR+aviation+technology&hl=en-US&gl=US&ceid=US:en"
   ],
   "max_age_hours": 36,
   "language": "Persian"
