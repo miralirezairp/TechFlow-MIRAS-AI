@@ -1,5 +1,5 @@
 import base64, hashlib, json, os, sys, time
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 import requests
 from techflow.news_engine import select_articles, select_one_article
 from techflow.telegram_bot import (
@@ -137,6 +137,34 @@ def deliver_pending_previews(state, token, admin):
         print("Pending preview delivery state saved.", flush=True)
 
 
+def archive_stale_drafts(state, max_age_hours=36):
+    """Move expired or undated pending drafts out of the active queue without deleting them."""
+    now = datetime.now(timezone.utc)
+    cutoff = now - timedelta(hours=max_age_hours)
+    retained, archived = [], state.setdefault("archived_articles", [])
+    for item in state.get("pending_articles", []):
+        if item.get("status") != "pending":
+            retained.append(item)
+            continue
+        created = item.get("created_at")
+        try:
+            stamp = datetime.fromisoformat(created.replace("Z", "+00:00")) if created else None
+            if stamp and stamp.tzinfo is None:
+                stamp = stamp.replace(tzinfo=timezone.utc)
+        except (ValueError, TypeError, AttributeError):
+            stamp = None
+        if stamp is None or stamp < cutoff:
+            item["status"] = "archived"
+            item["archive_reason"] = "missing_creation_date" if stamp is None else "expired"
+            item["archived_at"] = now.isoformat()
+            archived.append(item)
+        else:
+            retained.append(item)
+    state["pending_articles"] = retained
+    state["archived_articles"] = archived[-100:]
+    return len(archived)
+
+
 def daily():
     required = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID", "GITHUB_TOKEN")
     missing = [name for name in required if not os.getenv(name)]
@@ -147,9 +175,11 @@ def daily():
     admin = os.environ["ADMIN_USER_ID"]
     state = read_state()
 
-    # Prevent unbounded backlog and avoid producing stories while the editor queue is full.
-    max_pending = int(os.getenv("TECHFLOW_MAX_PENDING_ARTICLES", "8"))
-    active_pending = [x for x in state["pending_articles"] if x.get("status") in ("pending", "publishing", "publish_uncertain")]
+    # Expired drafts cannot block today; uncertain deliveries remain stored for reconciliation.
+    archive_stale_drafts(state, int(os.getenv("TECHFLOW_DRAFT_MAX_AGE_HOURS", "36")))
+    save_state(state)
+    max_pending = int(os.getenv("TECHFLOW_MAX_PENDING_ARTICLES", "12"))
+    active_pending = [x for x in state["pending_articles"] if x.get("status") == "pending"]
     if len(active_pending) >= max_pending:
         notify_admin(token, admin, f"⚠️ صف تأیید TechFlow پر است ({len(active_pending)} خبر). ابتدا خبرهای قبلی را تعیین تکلیف کنید.")
         print("Generation skipped: approval queue is full.", flush=True)
@@ -158,7 +188,7 @@ def daily():
     notify_admin(token, admin, "⏳ تولید خبر جدید TechFlow شروع شد؛ منابع در حال بررسی هستند.")
 
     excluded = set(state.get("last_published_urls", []))
-    excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"])
+    excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"] + state.get("archived_articles", []))
     slot_category = os.getenv("NEWS_SLOT_CATEGORY", "").strip()
 
     try:
