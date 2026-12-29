@@ -16,7 +16,7 @@ CATEGORIES = {
     "gadgets": "گجت و فناوری مصرفی؛ موبایل، لپ‌تاپ، سخت‌افزار، نرم‌افزار و محصولات دیجیتال",
     "industry": "فناوری و صنعت؛ امنیت سایبری، استارتاپ‌ها، شرکت‌های فناوری و زیرساخت"
 }
-PRIORITY_CATEGORIES = ("robotics_industry", "aerospace", "industrial_ai")
+PRIORITY_CATEGORIES = ("robotics_industry", "industrial_ai", "aerospace")
 
 # Cheap RSS-level relevance filters prevent sending unrelated headlines to Gemini.
 RELEVANCE_TERMS = {
