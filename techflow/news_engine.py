@@ -84,6 +84,7 @@ def collect_candidates():
     cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg.get("max_age_hours", 36))
     items, seen = [], set()
 
+    # Dedicated topic searches supplement broad feeds; no generic AI/gadget fallback.
     for feed_url in cfg["feeds"]:
         try:
             feed = feedparser.parse(feed_url)
@@ -117,7 +118,7 @@ def collect_candidates():
 
     items.sort(key=lambda x: x["published"], reverse=True)
     print(f"Collected {len(items)} RSS candidates.", flush=True)
-    return items[:40]
+    return items
 
 def enrich(item, category, category_description):
     text = item["summary"]
@@ -265,9 +266,6 @@ def select_one_article(excluded_urls=None, preferred_category="ai"):
     preferred_category = preferred_category if preferred_category in CATEGORIES else "robotics_industry"
     category_order = [preferred_category] + [
         category for category in PRIORITY_CATEGORIES if category != preferred_category
-    ] + [
-        category for category in ("ai", "industry", "gadgets")
-        if category != preferred_category
     ]
 
     # Three scheduled slots must stay within the free-tier daily request budget.
