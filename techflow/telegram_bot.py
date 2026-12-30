@@ -165,6 +165,10 @@ def publish(token, channel, article, image_url):
                 last_error = exc
                 if "chat not found" in str(exc).lower():
                     continue
+                # Only a confirmed Telegram API rejection is safe to retry as text.
+                # A non-JSON or unexpected response may follow a successful send.
+                if not str(exc).startswith("Telegram API sendPhoto failed"):
+                    raise
                 print("Photo rejected before publication; using one text message:", exc)
         try:
             return call(token, "sendMessage", {
