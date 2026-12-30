@@ -1,4 +1,5 @@
-import base64, hashlib, json, os, sys, time
+import base64, hashlib, json, os, sys, time, re
+from difflib import SequenceMatcher
 from datetime import datetime, timezone, timedelta
 import requests
 from techflow.news_engine import select_articles, select_one_article
@@ -165,6 +166,22 @@ def archive_stale_drafts(state, max_age_hours=36):
     return len(archived)
 
 
+def topic_key(text):
+    text = re.sub(r"https?://\S+", " ", str(text or "").lower())
+    return " ".join(sorted(set(re.findall(r"[a-z0-9]+|[\u0600-\u06ff]+", text))))
+
+
+def similar_topic(article, previous):
+    title = topic_key(article.get("headline", ""))
+    if not title:
+        return False
+    for other in previous:
+        other_title = topic_key(other.get("headline", ""))
+        if other_title and SequenceMatcher(None, title, other_title).ratio() >= 0.78:
+            return True
+    return False
+
+
 def daily():
     required = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "ADMIN_USER_ID", "GITHUB_TOKEN")
     missing = [name for name in required if not os.getenv(name)]
@@ -178,7 +195,7 @@ def daily():
     # Expired drafts cannot block today; uncertain deliveries remain stored for reconciliation.
     archive_stale_drafts(state, int(os.getenv("TECHFLOW_DRAFT_MAX_AGE_HOURS", "36")))
     save_state(state)
-    max_pending = int(os.getenv("TECHFLOW_MAX_PENDING_ARTICLES", "12"))
+    max_pending = int(os.getenv("TECHFLOW_MAX_PENDING_ARTICLES", "24"))
     active_pending = [x for x in state["pending_articles"] if x.get("status") == "pending"]
     if len(active_pending) >= max_pending:
         notify_admin(token, admin, f"⚠️ صف تأیید TechFlow پر است ({len(active_pending)} خبر). ابتدا خبرهای قبلی را تعیین تکلیف کنید.")
@@ -190,6 +207,14 @@ def daily():
     excluded = set(state.get("last_published_urls", []))
     excluded.update(x.get("article", {}).get("source_url") for x in state["pending_articles"] + state.get("archived_articles", []))
     slot_category = os.getenv("NEWS_SLOT_CATEGORY", "").strip()
+    slot_key = os.getenv("NEWS_SLOT_KEY", "").strip()
+    today = datetime.now(timezone(timedelta(hours=3, minutes=30))).date().isoformat()
+    completed = state.setdefault("completed_news_slots", {})
+    completed = {k: v for k, v in completed.items() if k.startswith(today)}
+    state["completed_news_slots"] = completed
+    if slot_key and f"{today}:{slot_key}" in completed:
+        print(f"Slot {slot_key} already generated today; retry is a no-op.", flush=True)
+        return
 
     try:
         if slot_category:
@@ -214,6 +239,8 @@ def daily():
         return
 
     existing_ids = {x.get("id") for x in state["pending_articles"]}
+    previous = [x.get("article", {}) for x in state["pending_articles"] + state.get("archived_articles", [])]
+    previous.extend(state.get("recent_published_articles", []))
     new_items = []
     for article in selected.values():
         if not article:
@@ -223,7 +250,8 @@ def daily():
             print("Rejected generated article without a source URL.", flush=True)
             continue
         article_id = hashlib.sha1(source_url.encode()).hexdigest()[:10]
-        if article_id in existing_ids or source_url in excluded:
+        if article_id in existing_ids or source_url in excluded or similar_topic(article, previous):
+            print(f"Duplicate topic suppressed: {article.get('headline')}", flush=True)
             continue
         new_items.append({
             "id": article_id,
@@ -239,6 +267,8 @@ def daily():
         return
 
     state["pending_articles"].extend(new_items)
+    if slot_key:
+        completed[f"{today}:{slot_key}"] = new_items[0]["id"]
     save_state(state)  # Persist the draft before sending its Telegram preview.
     deliver_pending_previews(state, token, admin)
     print(f"Queued {len(new_items)} article(s).", flush=True)
@@ -296,6 +326,9 @@ def process_callback(state, cb, token, admin, channel):
                 if url not in state["last_published_urls"]:
                     state["last_published_urls"].append(url)
                 state["last_published_urls"] = state["last_published_urls"][-500:]
+                recent = state.setdefault("recent_published_articles", [])
+                recent.append({"headline": item["article"].get("headline"), "source_url": url})
+                state["recent_published_articles"] = recent[-100:]
                 state["pending_articles"] = [
                     x for x in state["pending_articles"] if x.get("id") != article_id
                 ]
