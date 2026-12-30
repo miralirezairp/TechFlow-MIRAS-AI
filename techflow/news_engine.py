@@ -81,7 +81,8 @@ def collect_candidates():
     with open(cfg_path, encoding="utf-8") as file:
         cfg = json.load(file)
 
-    cutoff = datetime.now(timezone.utc) - timedelta(hours=cfg.get("max_age_hours", 36))
+    lookback = int(os.getenv("TECHFLOW_NEWS_LOOKBACK_HOURS", str(cfg.get("max_age_hours", 36))))
+    cutoff = datetime.now(timezone.utc) - timedelta(hours=min(max(lookback, 24), 72))
     items, seen = [], set()
 
     # Dedicated topic searches supplement broad feeds; no generic AI/gadget fallback.
@@ -162,6 +163,7 @@ def enrich(item, category, category_description):
 در غیر این صورت فقط JSON معتبر با کلیدهای headline, summary, body, why_it_matters, source_name, source_url, image_prompt برگردان.
 تمام متن‌ها فارسی روان باشند. headline حداکثر ۹۰ کاراکتر؛ summary یک یا دو جمله؛ body بین ۱۲۰ تا ۱۸۰ کلمه؛
 why_it_matters یک جمله کوتاه؛ image_prompt توصیف تصویر ادیتوریال واقع‌گرا، بدون نوشته و لوگو، افقی 16:9.
+تاریخ انتشار منبع (UTC timestamp): {item.get("published") or "نامشخص"}
 عنوان: {item['title']}
 لینک: {item['url']}
 خلاصه RSS: {item['summary']}
