@@ -20,7 +20,26 @@
     "289938046972079934",
     "289938046915365268"
   ],
-  "pending_articles": [],
+  "pending_articles": [
+    {
+      "id": "9228559bb9",
+      "article": {
+        "headline": "برنامه اکس‌پنگ برای سودآوری ربات‌های انسان‌نما فراتر از خودروهای برقی",
+        "summary": "مدیرعامل اکس‌پنگ اعلام کرد بخش ربات‌های انسان‌نمای این شرکت ظرف سه تا چهار سال آینده از فروش خودروها سودآورتر خواهد شد. تولید انبوه ربات IRON از اوایل ۲۰۲۷ آغاز می‌شود.",
+        "body": "شرکت چینی اکس‌پنگ اعلام کرده است که تجارت ربات‌های انسان‌نمای این برند طی سه تا چهار سال آینده سودی بیشتر از کسب‌وکار خودروهای برقی آن به همراه خواهد داشت. به گفته هه شیائوپنگ، مدیرعامل اکس‌پنگ، این شرکت قصد دارد تولید انبوه ربات انسان‌نمای «آیرون» را در ژانویه ۲۰۲۷ آغاز کند. اکس‌پنگ از سال ۲۰۱۸ سرمایه‌گذاری روی رباتیک را کلید زده و معماری هوش مصنوعی فیزیکی مشترکی میان خودروها و ربات‌هایش توسعه داده است؛ به‌طوری‌که حدود ۷۵ درصد از فناوری‌های خودرو نظیر ناوبری، بینایی ماشین و توان محاسباتی در ربات‌ها قابل استفاده است. بر خلاف رقبا، این خودروساز تراشه‌های اختصاصی، هوش مصنوعی، سخت‌افزار و نرم‌افزار را به‌صورت یکپارچه طراحی می‌کند تا ربات وظایف محوله را بدون کنترل از راه دور در محیط‌های واقعی انجام دهد. اکس‌پنگ پیش از ورود به بازار مصرف‌کنندگان خانگی، مشتریان تجاری مانند فروشگاه‌ها، داروخانه‌ها و موزه‌ها را برای استفاده از این ربات هدف قرار داده است.",
+        "why_it_matters": "ورود مستقیم خودروسازان و به‌کارگیری فناوری‌های خودران و تراشه‌های اختصاصی در ربات‌های انسان‌نما، مسیر تجاری‌سازی و تولید انبوه این فناوری را هموارتر می‌کند.",
+        "source_name": "techcrunch.com",
+        "source_url": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/",
+        "image_prompt": "A futuristic bipedal humanoid robot standing in a modern robotics development lab, clean minimal industrial interior, soft studio lighting reflecting on polished metal and composite surfaces, editorial documentary style, realistic details, cinematic depth of field, 16:9 aspect ratio, no text, no logo.",
+        "source_image_url": "https://techcrunch.com/wp-content/uploads/2026/12/XPeng-images.jpeg?resize=1200,800",
+        "category": "robotics_industry"
+      },
+      "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/XPeng-images.jpeg?resize=1200,800",
+      "preview_sent": false,
+      "status": "pending",
+      "created_at": "2026-12-30T04:24:41.324268+00:00"
+    }
+  ],
   "last_published_urls": [
     "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
     "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
