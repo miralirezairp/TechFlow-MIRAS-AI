@@ -219,7 +219,19 @@ def daily():
     try:
         if slot_category:
             print(f"Scheduled slot: {slot_category}", flush=True)
-            article = select_one_article(excluded, slot_category)
+            previous = [x.get("article", {}) for x in state["pending_articles"] + state.get("archived_articles", [])]
+            previous.extend(state.get("recent_published_articles", []))
+            article = None
+            for selection_round in range(3):
+                candidate = select_one_article(excluded, slot_category)
+                if not candidate:
+                    break
+                if similar_topic(candidate, previous):
+                    excluded.add(candidate.get("source_url"))
+                    print("Duplicate topic; searching for another candidate.", flush=True)
+                    continue
+                article = candidate
+                break
             selected = {article.get("category", slot_category): article} if article else {}
         else:
             print("Manual run: selecting one story from each priority category.", flush=True)
@@ -235,7 +247,7 @@ def daily():
         raise
 
     if not selected:
-        notify_admin(token, admin, "ℹ️ در این نوبت خبر واجد شرایطی پیدا نشد. در نوبت بعدی دوباره بررسی می‌کنیم.")
+        notify_admin(token, admin, "ℹ️ این تلاش به خبر قابل تأیید نرسید؛ تلاش جبرانی همین نوبت برنامه‌ریزی شده است.")
         return
 
     existing_ids = {x.get("id") for x in state["pending_articles"]}
