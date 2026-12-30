@@ -20,7 +20,24 @@
     "289938046972079934",
     "289938046915365268"
   ],
-  "pending_articles": [
+  "pending_articles": [],
+  "last_published_urls": [
+    "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
+    "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
+    "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
+    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
+    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+    "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
+    "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+    "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+    "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+    "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
+    "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
+    "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
+    "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended"
+  ],
+  "schema_version": 2,
+  "archived_articles": [
     {
       "id": "624cc6e8f0",
       "article": {
@@ -36,7 +53,9 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/09/muse-ai-meta.jpg?w=1200",
       "preview_sent": true,
-      "status": "pending"
+      "status": "archived",
+      "archive_reason": "missing_creation_date",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "51ece29d8d",
@@ -53,7 +72,9 @@
       },
       "image_url": "https://platform.theverge.com/wp-content/uploads/sites/2/2026/04/STKS528_DATA_CENTERS_C.jpg?quality=90&strip=all&crop=0%2C10.732984293194%2C100%2C78.534031413613&w=1200",
       "preview_sent": true,
-      "status": "pending"
+      "status": "archived",
+      "archive_reason": "missing_creation_date",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "1fd9096066",
@@ -70,7 +91,9 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2025/04/GettyImages-1730510668.jpg?resize=1200,800",
       "preview_sent": true,
-      "status": "pending"
+      "status": "archived",
+      "archive_reason": "missing_creation_date",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "4be900d8df",
@@ -87,7 +110,9 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/12/office-window-187783642.jpg?resize=1200,819",
       "preview_sent": true,
-      "status": "pending"
+      "status": "archived",
+      "archive_reason": "missing_creation_date",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "3d47c2339f",
@@ -104,10 +129,12 @@
       },
       "image_url": "https://spectrum.ieee.org/media-library/image.jpg?id=68933859&width=1200&height=600&coordinates=0%2C255%2C0%2C256",
       "preview_sent": true,
-      "status": "pending",
+      "status": "archived",
       "created_at": "2026-12-25T12:12:09.352446+00:00",
       "preview_message_id": 72,
-      "preview_sent_at": "2026-12-25T12:12:10.834122+00:00"
+      "preview_sent_at": "2026-12-25T12:12:10.834122+00:00",
+      "archive_reason": "expired",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "f278851f40",
@@ -124,10 +151,12 @@
       },
       "image_url": "https://cdn.arstechnica.net/wp-content/uploads/2026/12/splash-2-jpg.webp.jpeg",
       "preview_sent": true,
-      "status": "pending",
+      "status": "archived",
       "created_at": "2026-12-25T12:12:09.352467+00:00",
       "preview_message_id": 73,
-      "preview_sent_at": "2026-12-25T12:12:12.183538+00:00"
+      "preview_sent_at": "2026-12-25T12:12:12.183538+00:00",
+      "archive_reason": "expired",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "a2c63a5590",
@@ -144,10 +173,12 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/03/medical-records-2163383907.jpg?resize=1200,859",
       "preview_sent": true,
-      "status": "pending",
+      "status": "archived",
       "created_at": "2026-12-27T06:11:38.907957+00:00",
       "preview_message_id": 82,
-      "preview_sent_at": "2026-12-27T06:11:40.468200+00:00"
+      "preview_sent_at": "2026-12-27T06:11:40.468200+00:00",
+      "archive_reason": "expired",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     },
     {
       "id": "8e170930ce",
@@ -164,26 +195,12 @@
       },
       "image_url": "https://techcrunch.com/wp-content/uploads/2026/08/broken-lock.jpg?resize=1200,823",
       "preview_sent": true,
-      "status": "pending",
+      "status": "archived",
       "created_at": "2026-12-28T06:26:57.064229+00:00",
       "preview_message_id": 88,
-      "preview_sent_at": "2026-12-28T06:26:58.829267+00:00"
+      "preview_sent_at": "2026-12-28T06:26:58.829267+00:00",
+      "archive_reason": "expired",
+      "archived_at": "2026-12-30T04:21:38.608781+00:00"
     }
-  ],
-  "last_published_urls": [
-    "https://www.theverge.com/transportation/1055949/kodiak-ai-driverless-trucks-ikea-freight-texas",
-    "https://techcrunch.com/2026/12/14/oracle-thumbs-its-nose-at-ai-bears-says-its-fully-funded-through-2030-for-its-ai-build-out/",
-    "https://techcrunch.com/2026/12/14/oracle-said-it-immediately-sold-microsofts-abandoned-gpus/",
-    "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-    "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
-    "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-    "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-    "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
-    "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-    "https://www.theverge.com/news/1062395/spacex-starlink-ukraine-slowdown",
-    "https://arstechnica.com/space/2026/12/nasa-schedules-emergency-spacewalks-for-space-station-due-to-thermal-issue/",
-    "https://arstechnica.com/ai/2026/12/robots-build-solar-farms-as-us-solar-power-growth-faces-labor-shortage/",
-    "https://www.theverge.com/tech/1060449/nasa-mars-odyssey-orbiter-final-images-mission-ended"
-  ],
-  "schema_version": 2
+  ]
 }
