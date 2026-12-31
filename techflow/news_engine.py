@@ -148,7 +148,7 @@ why_it_matters یک جمله کوتاه؛ image_prompt توصیف تصویر ا�
     raw = _groq_completion(prompt)
     if raw.upper() == "SKIP":
         return None
-    raw = re.sub(r"^\`\`\`(?:json)?\s*|\s*\`\`\`$", "", raw, flags=re.I)
+    raw = re.sub(r"^`{3}(?:json)?\s*|\s*`{3}$", "", raw, flags=re.I)
     article = json.loads(raw)
     keys = ["headline", "summary", "body", "why_it_matters", "source_name", "source_url", "image_prompt"]
     if not all(article.get(key) for key in keys):
