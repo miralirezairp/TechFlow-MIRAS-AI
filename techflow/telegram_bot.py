@@ -74,7 +74,7 @@ def _article_message(article, include_hashtags=True, channel=FALLBACK_CHANNEL):
     summary = _rich(article.get("summary"))
     body = str(article.get("body") or "").strip()
     handle = str(channel or FALLBACK_CHANNEL)
-    if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}", handle):
+    if not re.fullmatch(r"@[A-Za-z0-9_]{5,32}", handle) or handle.lower() == "@channel":
         handle = FALLBACK_CHANNEL
     footer = f"<b>{html.escape(handle)}</b>" if include_hashtags else ""
     lead = f"{article_emoji(article)} <b>{headline}</b>"
