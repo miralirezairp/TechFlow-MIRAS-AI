@@ -1,16 +1,7 @@
 name: TechFlow daily news
 on:
-  schedule:
-    # GitHub cron uses UTC. Tehran is UTC+03:30.
-    - cron: "30 3 * * *"  # 07:00 Tehran
-    - cron: "30 5 * * *"  # 09:00 Tehran
-    - cron: "30 7 * * *"  # 11:00 Tehran
-    - cron: "0 4 * * *"   # 07:30 retry robotics
-    - cron: "30 4 * * *"  # 08:00 retry robotics
-    - cron: "0 6 * * *"   # 09:30 retry industrial AI
-    - cron: "30 6 * * *"  # 10:00 retry industrial AI
-    - cron: "0 8 * * *"   # 11:30 retry aerospace
-    - cron: "30 8 * * *"  # 12:00 retry aerospace
+  # Scheduled generation moved to the Railway worker.
+  # Keep manual dispatch available for legacy maintenance only.
   workflow_dispatch:
 permissions:
   contents: write
@@ -19,15 +10,16 @@ concurrency:
   cancel-in-progress: false
 jobs:
   generate:
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - name: Generate and send preview
+      - name: Generate and send preview (legacy manual workflow)
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
@@ -35,7 +27,4 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_REPOSITORY: ${{ github.repository }}
           GITHUB_REF_NAME: ${{ github.ref_name }}
-          NEWS_SLOT_CATEGORY: ${{ (github.event.schedule == '30 3 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '30 4 * * *') && 'robotics_industry' || ((github.event.schedule == '30 5 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '30 6 * * *') && 'industrial_ai' || ((github.event.schedule == '30 7 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '30 8 * * *') && 'aerospace' || '')) }}
-          TECHFLOW_NEWS_LOOKBACK_HOURS: ${{ (github.event.schedule == '30 3 * * *' || github.event.schedule == '30 5 * * *' || github.event.schedule == '30 7 * * *') && '36' || '72' }}
-          NEWS_SLOT_KEY: ${{ (github.event.schedule == '30 3 * * *' || github.event.schedule == '0 4 * * *' || github.event.schedule == '30 4 * * *') && '07' || ((github.event.schedule == '30 5 * * *' || github.event.schedule == '0 6 * * *' || github.event.schedule == '30 6 * * *') && '09' || ((github.event.schedule == '30 7 * * *' || github.event.schedule == '0 8 * * *' || github.event.schedule == '30 8 * * *') && '11' || '')) }}
         run: python main.py daily
